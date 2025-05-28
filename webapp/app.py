@@ -1,8 +1,8 @@
 """
-Splunk to Google SecOps Migration Platform
+Splunk to Microsoft Security Migration Platform
 Main Flask Application
 
-This application provides a comprehensive platform for migrating from Splunk to Google Security Operations,
+This application provides a comprehensive platform for migrating from Splunk to Microsoft Security (Sentinel, Defender, Purview),
 featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
 """
 
@@ -50,10 +50,10 @@ def migration():
     """Migration utilities page"""
     return render_template('migration.html')
 
-@app.route('/google-secops')
-def google_secops():
-    """Google SecOps integration page"""
-    return render_template('google_secops.html')
+@app.route('/microsoft-security')
+def microsoft_security():
+    """Microsoft Security integration page"""
+    return render_template('microsoft_security.html')
 
 @app.route('/compliance')
 def compliance():
@@ -113,8 +113,8 @@ def analyze_splunk_environment():
             'recommendations': [
                 'Prioritize high-value detection rules for migration',
                 'Plan phased approach for data migration',
-                'Set up Chronicle forwarders in parallel',
-                'Train SOC team on Google SecOps interface'
+                'Set up Microsoft Security forwarders in parallel',
+                'Train SOC team on Microsoft Security interface'
             ]
         }
         
@@ -126,7 +126,7 @@ def analyze_splunk_environment():
 
 @app.route('/api/migration/convert-rules', methods=['POST'])
 def convert_detection_rules():
-    """API endpoint to convert Splunk detection rules to Google SecOps format"""
+    """API endpoint to convert Splunk detection rules to Microsoft Security format"""
     try:
         data = request.get_json()
         splunk_rules = data.get('rules', [])
@@ -136,7 +136,7 @@ def convert_detection_rules():
             # Mock conversion logic
             converted_rule = {
                 'original_name': rule.get('name', 'Unknown'),
-                'converted_name': f"Chronicle_{rule.get('name', 'Unknown')}",
+                'converted_name': f"MicrosoftSecurity_{rule.get('name', 'Unknown')}",
                 'original_search': rule.get('search', ''),
                 'converted_yara': f'rule {rule.get("name", "Unknown").replace(" ", "_")} {{\n    meta:\n        description = "{rule.get("description", "")}"\n    condition:\n        // Converted from Splunk search\n        true\n}}',
                 'confidence': 85,
@@ -154,9 +154,9 @@ def convert_detection_rules():
         logger.error(f"Error converting detection rules: {str(e)}")
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-@app.route('/api/google-secops/setup-forwarder', methods=['POST'])
-def setup_chronicle_forwarder():
-    """API endpoint to set up Chronicle forwarder configuration"""
+@app.route('/api/microsoft-security/setup-forwarder', methods=['POST'])
+def setup_microsoft_security_forwarder():
+    """API endpoint to set up Microsoft Security forwarder configuration"""
     try:
         data = request.get_json()
         
@@ -171,14 +171,14 @@ def setup_chronicle_forwarder():
                 'batch_size': 1000,
                 'retry_attempts': 3
             },
-            'deployment_command': 'docker run -d --name chronicle-forwarder gcr.io/chronicle-containers/chronicle-forwarder:latest',
+            'deployment_command': 'docker run -d --name microsoft-security-forwarder gcr.io/chronicle-containers/chronicle-forwarder:latest',
             'status_check': 'curl -f http://localhost:8080/health'
         }
         
         return jsonify(forwarder_config)
     
     except Exception as e:
-        logger.error(f"Error setting up Chronicle forwarder: {str(e)}")
+        logger.error(f"Error setting up Microsoft Security forwarder: {str(e)}")
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
 @app.route('/api/compliance/map-requirements', methods=['POST'])
@@ -195,27 +195,27 @@ def map_compliance_requirements():
                 'NIST_CSF': {
                     'identify': {
                         'current_coverage': 85,
-                        'google_secops_coverage': 95,
+                        'microsoft_security_coverage': 95,
                         'gap_analysis': ['Asset inventory automation', 'Risk assessment workflows']
                     },
                     'protect': {
                         'current_coverage': 78,
-                        'google_secops_coverage': 92,
+                        'microsoft_security_coverage': 92,
                         'gap_analysis': ['Identity management integration', 'Data protection policies']
                     },
                     'detect': {
                         'current_coverage': 90,
-                        'google_secops_coverage': 98,
+                        'microsoft_security_coverage': 98,
                         'gap_analysis': ['Advanced threat detection', 'Behavioral analytics']
                     },
                     'respond': {
                         'current_coverage': 75,
-                        'google_secops_coverage': 94,
+                        'microsoft_security_coverage': 94,
                         'gap_analysis': ['Automated response workflows', 'Incident coordination']
                     },
                     'recover': {
                         'current_coverage': 70,
-                        'google_secops_coverage': 88,
+                        'microsoft_security_coverage': 88,
                         'gap_analysis': ['Recovery planning automation', 'Lessons learned integration']
                     }
                 }
@@ -559,5 +559,5 @@ if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8020))
     debug_mode = os.environ.get('FLASK_ENV') == 'development'
     
-    logger.info(f"Starting Splunk to Google SecOps Migration Platform on port {port}")
+    logger.info(f"Starting Splunk to Microsoft Security Migration Platform on port {port}")
     app.run(debug=debug_mode, host='0.0.0.0', port=port)

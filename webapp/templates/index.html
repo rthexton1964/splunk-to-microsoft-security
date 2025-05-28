@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - Splunk to Google SecOps Migration{% endblock %}
+{% block title %}Dashboard - Splunk to Microsoft Security Migration{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
 <div class="hero-section">
     <h1 class="display-4 fw-bold mb-4">
         <i class="fas fa-rocket me-3"></i>
-        Splunk to Google SecOps Migration Platform
+        Splunk to Microsoft Security Migration Platform
     </h1>
     <p class="lead mb-4">
         AI-powered migration platform with comprehensive discovery, compliance mapping, and automated conversion tools.
-        Seamlessly transition from Splunk to Google Security Operations with confidence and precision.
+        Seamlessly transition from Splunk to Microsoft Security (Sentinel, Defender, Purview) with confidence and precision.
     </p>
     <div class="row justify-content-center">
         <div class="col-md-8">
@@ -22,8 +22,8 @@
                 <a href="{{ url_for('conversion') }}" class="btn btn-success btn-lg">
                     <i class="fas fa-cogs me-2"></i>Begin Migration
                 </a>
-                <a href="{{ url_for('google_secops') }}" class="btn btn-warning btn-lg">
-                    <i class="fab fa-google me-2"></i>Configure SecOps
+                <a href="{{ url_for('microsoft_security') }}" class="btn btn-warning btn-lg">
+                    <i class="fab fa-microsoft me-2"></i>Configure Microsoft Security
                 </a>
             </div>
         </div>
@@ -70,7 +70,7 @@
                             <span style="color: var(--accenture-orange);">Migration Map</span>
                         </h4>
                         <p class="mb-3">
-                            Visualize how your Splunk components map to Google SecOps 2025 platform with 
+                            Visualize how your Splunk components map to Microsoft Security (Sentinel, Defender, Purview) with 
                             <strong>Rex-AI-Palooza</strong> AI-powered migration utilities.
                         </p>
                         <div class="row">
@@ -166,19 +166,19 @@
         </div>
     </div>
     
-    <!-- Google SecOps Integration -->
+    <!-- Microsoft Security Integration -->
     <div class="col-lg-6 mb-4">
         <div class="card h-100">
             <div class="card-body">
                 <div class="text-center mb-3">
-                    <i class="fab fa-google feature-icon"></i>
+                    <i class="fab fa-microsoft feature-icon"></i>
                 </div>
-                <h4 class="card-title text-center">Google SecOps Integration</h4>
+                <h4 class="card-title text-center">Microsoft Security Integration</h4>
                 <p class="card-text">
-                    Advanced capabilities with Chronicle AI and Mandiant Intelligence:
+                    Advanced capabilities with Microsoft Sentinel, Defender, and Purview:
                 </p>
                 
-                <h6 class="text-primary mt-3"><i class="fas fa-brain me-2"></i>Chronicle AI</h6>
+                <h6 class="text-primary mt-3"><i class="fas fa-brain me-2"></i>Microsoft Sentinel</h6>
                 <ul class="list-unstyled small">
                     <li><i class="fas fa-check text-success me-2"></i>Automated detection rule authoring</li>
                     <li><i class="fas fa-check text-success me-2"></i>Autonomous log parsing and normalization</li>
@@ -188,7 +188,7 @@
                     <li><i class="fas fa-check text-success me-2"></i>Automated YARA rule generation</li>
                 </ul>
                 
-                <h6 class="text-warning mt-3"><i class="fas fa-shield-alt me-2"></i>Mandiant Intelligence</h6>
+                <h6 class="text-warning mt-3"><i class="fas fa-shield-alt me-2"></i>Microsoft Defender</h6>
                 <ul class="list-unstyled small">
                     <li><i class="fas fa-check text-success me-2"></i>Real-time threat actor tracking</li>
                     <li><i class="fas fa-check text-success me-2"></i>Automated IoC validation</li>
@@ -196,18 +196,26 @@
                     <li><i class="fas fa-check text-success me-2"></i>MITRE ATT&CK framework mapping</li>
                     <li><i class="fas fa-check text-success me-2"></i>Industry-specific threat landscape analysis</li>
                 </ul>
+                
+                <h6 class="text-info mt-3"><i class="fas fa-lock me-2"></i>Microsoft Purview</h6>
+                <ul class="list-unstyled small">
+                    <li><i class="fas fa-check text-success me-2"></i>Data discovery and classification</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Automated data loss prevention</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Compliance and risk management</li>
+                    <li><i class="fas fa-check text-success me-2"></i>Information protection and encryption</li>
+                </ul>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Latest Google SecOps 2025 Features -->
+<!-- Latest Microsoft Security Features -->
 <div class="row mb-5">
     <div class="col-12">
         <div class="card">
             <div class="card-body">
                 <h4 class="card-title text-center mb-4">
-                    <i class="fas fa-rocket me-2"></i>Latest Google SecOps 2025 Features
+                    <i class="fas fa-rocket me-2"></i>Latest Microsoft Security Features
                 </h4>
                 <div class="row">
                     <div class="col-md-6">
@@ -217,7 +225,7 @@
                         <h6 class="text-success"><i class="fas fa-user-cog me-2"></i>Self-Service Deprovisioning (May 2025)</h6>
                         <p class="small text-muted">Direct tenant and data deprovisioning capabilities for enhanced control.</p>
                         
-                        <h6 class="text-warning"><i class="fas fa-magic me-2"></i>Gemini-powered Playbook Creation (GA May 2025)</h6>
+                        <h6 class="text-warning"><i class="fas fa-magic me-2"></i>AI-powered Playbook Creation (GA May 2025)</h6>
                         <p class="small text-muted">AI-powered playbook creation and automation for enhanced SOAR capabilities.</p>
                     </div>
                     <div class="col-md-6">
@@ -317,8 +325,8 @@
                         </button>
                     </div>
                     <div class="col-md-4 mb-3">
-                        <button class="btn btn-warning w-100" data-loading onclick="setupChronicleForwarder()">
-                            <i class="fas fa-server me-2"></i>Setup Chronicle Forwarder
+                        <button class="btn btn-warning w-100" data-loading onclick="setupMicrosoftSentinelForwarder()">
+                            <i class="fas fa-server me-2"></i>Setup Microsoft Sentinel Forwarder
                         </button>
                     </div>
                 </div>
@@ -330,8 +338,8 @@
                         </a>
                     </div>
                     <div class="col-md-6 mb-3">
-                        <a href="{{ url_for('google_secops') }}" class="btn btn-secondary w-100">
-                            <i class="fab fa-google me-2"></i>Configure SecOps
+                        <a href="{{ url_for('microsoft_security') }}" class="btn btn-secondary w-100">
+                            <i class="fab fa-microsoft me-2"></i>Configure Microsoft Security
                         </a>
                     </div>
                 </div>
@@ -417,9 +425,9 @@ async function convertDetectionRules() {
     }
 }
 
-async function setupChronicleForwarder() {
+async function setupMicrosoftSentinelForwarder() {
     try {
-        const response = await fetch('/api/google-secops/setup-forwarder', {
+        const response = await fetch('/api/microsoft-security/setup-forwarder', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -431,7 +439,7 @@ async function setupChronicleForwarder() {
         });
         
         const data = await response.json();
-        displayResults('Chronicle Forwarder Setup', data);
+        displayResults('Microsoft Sentinel Forwarder Setup', data);
     } catch (error) {
         console.error('Error:', error);
         displayResults('Setup Error', { error: error.message });

@@ -1,7 +1,7 @@
-# Splunk to Google SecOps Migration Platform
+# Splunk to Microsoft Security Migration Platform
 
 ## Overview
-A comprehensive migration platform designed to facilitate the transition from Splunk to Google Security Operations (SecOps), featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
+A comprehensive migration platform designed to facilitate the transition from Splunk to Microsoft Security (Sentinel, Defender, Purview), featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
 
 ## Key Features
 
@@ -18,15 +18,15 @@ A comprehensive migration platform designed to facilitate the transition from Sp
 - **User Access Controls and Permissions** mapping
 - **Third-party Tool Integrations** compatibility analysis
 
-### 🎯 **Google SecOps Integration Capabilities**
-- **Chronicle AI**: Advanced detection engineering and analytics
-  - Automated detection rule authoring
-  - Autonomous log parsing and normalization
-  - False positive reduction by 85% through contextual analysis
-  - Automated correlation across multiple data sources
+### 🎯 **Microsoft Security Integration Capabilities**
+- **Microsoft Sentinel**: Advanced SIEM and SOAR capabilities
+  - Automated detection rule authoring with KQL
+  - AI-powered log parsing and normalization
+  - False positive reduction through machine learning
+  - Automated correlation across Microsoft 365 and Azure
   - Natural language summaries of security incidents
-  - Automated YARA rule generation and optimization
-- **Mandiant Intelligence**: Elite threat intelligence automation
+  - Automated playbook generation and optimization
+- **Microsoft Defender**: Comprehensive threat protection
   - Real-time threat actor tracking and attribution
   - Automated indicator of compromise validation
   - Automated malware analysis and classification
@@ -34,7 +34,7 @@ A comprehensive migration platform designed to facilitate the transition from Sp
   - Actionable intelligence reports with minimal human input
   - Industry-specific threat landscape analysis
 
-### 🚀 **Latest Google SecOps 2025 Features**
+### 🚀 **Latest Microsoft Security 2025 Features**
 - **Environment Load Balancing** (May 2025)
 - **Self-Service Deprovisioning** (May 2025)
 - **Simplified Provisioning and Onboarding** (May 2025)
@@ -47,7 +47,7 @@ A comprehensive migration platform designed to facilitate the transition from Sp
 ## Architecture
 
 ```
-splunk-to-google-secops/
+splunk-to-microsoft-security/
 ├── webapp/                     # Flask web application
 │   ├── app.py                 # Main application
 │   ├── routes/                # Route handlers
@@ -64,45 +64,44 @@ splunk-to-google-secops/
 │   ├── parser_mapper.py       # Parser mapping and conversion
 │   ├── playbook_migrator.py   # SOAR playbook migration
 │   └── data_migrator.py       # Data migration utilities
-├── google_secops/             # Google SecOps integration
-│   ├── chronicle_client.py    # Chronicle SIEM client
-│   ├── soar_client.py         # SOAR platform client
+├── microsoft-security/         # Microsoft Security integration
+│   ├── sentinel_client.py     # Microsoft Sentinel client
+│   ├── defender_client.py     # Microsoft Defender client
 │   ├── forwarder_config.py    # Forwarder configuration
 │   └── agent_deployer.py      # Remote agent deployment
 ├── tests/                     # Test suite
 ├── docs/                      # Documentation
 ├── config/                    # Configuration files
 └── requirements.txt           # Python dependencies
-```
 
 ## Technology Stack
 - **Backend**: Python 3.11+ with Flask
 - **Frontend**: Bootstrap 5 with modern UI/UX
-- **APIs**: Google Cloud APIs, Chronicle APIs
-- **Authentication**: Google Cloud IAM
-- **Deployment**: Docker, Heroku, Google Cloud Run
+- **APIs**: Microsoft Security APIs
+- **Authentication**: Microsoft Azure Active Directory
+- **Deployment**: Docker, Heroku, Microsoft Azure
 
 ## Getting Started
 
 ### Prerequisites
 - Python 3.11+
-- Google Cloud SDK
-- Google SecOps access
+- Microsoft Azure SDK
+- Microsoft Security access
 - Splunk environment access
 
 ### Installation
 ```bash
 git clone <repository-url>
-cd splunk-to-google-secops
+cd splunk-to-microsoft-security
 pip install -r requirements.txt
 python webapp/app.py
 ```
 
 ### Configuration
-1. Set up Google Cloud credentials
+1. Set up Microsoft Azure credentials
 2. Configure Splunk connection parameters
-3. Set up Chronicle forwarder endpoints
-4. Configure SOAR integration settings
+3. Set up Microsoft Sentinel forwarder endpoints
+4. Configure Microsoft Defender integration settings
 
 ## Migration Process
 
@@ -114,7 +113,7 @@ python webapp/app.py
 
 2. **Planning Phase**
    - Generate migration roadmap
-   - Map capabilities to Google SecOps features
+   - Map capabilities to Microsoft Security features
    - Plan data migration strategy
    - Design new architecture
 

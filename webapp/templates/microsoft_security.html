@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+
+{% block title %}Microsoft Security Configuration{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card" style="background: linear-gradient(135deg, var(--accenture-purple) 0%, var(--accenture-blue) 100%);">
+            <div class="card-body text-white p-4">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h1 class="mb-3">
+                            <i class="fab fa-microsoft me-3"></i>
+                            Microsoft Security Configuration
+                        </h1>
+                        <p class="lead mb-0">
+                            Configure and deploy Microsoft Security (Sentinel, Defender, Purview) components with 
+                            <strong style="color: var(--accenture-orange);">Rex-AI-Palooza</strong> automation
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div class="d-flex gap-2 justify-content-center">
+                            <span class="badge bg-success px-3 py-2">
+                                <i class="fas fa-check me-1"></i>Connected
+                            </span>
+                            <span class="badge bg-light text-dark px-3 py-2">
+                                <i class="fas fa-cloud me-1"></i>Azure Tenant: security-prod-2025
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Configuration Tabs -->
+<div class="row mb-4">
+    <div class="col-12">
+        <ul class="nav nav-tabs" id="secopsTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="sentinel-tab" data-bs-toggle="tab" data-bs-target="#sentinel" type="button" role="tab">
+                    <i class="fas fa-database me-2"></i>Microsoft Sentinel
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="defender-tab" data-bs-toggle="tab" data-bs-target="#defender" type="button" role="tab">
+                    <i class="fas fa-server me-2"></i>Microsoft Defender
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="purview-tab" data-bs-toggle="tab" data-bs-target="#purview" type="button" role="tab">
+                    <i class="fas fa-robot me-2"></i>Microsoft Purview
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="ai-tab" data-bs-toggle="tab" data-bs-target="#ai" type="button" role="tab">
+                    <i class="fas fa-brain me-2"></i>Microsoft AI
+                </button>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Tab Content -->
+<div class="tab-content" id="secopsTabContent">
+    <!-- Microsoft Sentinel Tab -->
+    <div class="tab-pane fade show active" id="sentinel" role="tabpanel">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-database me-2"></i>Microsoft Sentinel Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <form>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Instance Region</label>
+                                    <select class="form-select">
+                                        <option selected>eastus</option>
+                                        <option>westus</option>
+                                        <option>northeurope</option>
+                                        <option>australiaeast</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Data Retention (Days)</label>
+                                    <select class="form-select">
+                                        <option>90</option>
+                                        <option>180</option>
+                                        <option selected>365</option>
+                                        <option>730</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Workspace ID</label>
+                                <input type="text" class="form-control" value="sentinel-workspace-12345" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">API Endpoint</label>
+                                <input type="text" class="form-control" value="https://management.azure.com" readonly>
+                            </div>
+                            <button type="button" class="btn btn-primary me-2">
+                                <i class="fas fa-save me-1"></i>Save Configuration
+                            </button>
+                            <button type="button" class="btn btn-success">
+                                <i class="fas fa-play me-1"></i>Test Connection
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h6>Instance Status</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Status:</span>
+                            <span class="badge bg-success">Active</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Data Ingestion:</span>
+                            <span class="text-success">2.3 TB/day</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Storage Used:</span>
+                            <span>847 TB / 1 PB</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Active Rules:</span>
+                            <span>1,247</span>
+                        </div>
+                        <div class="progress mt-3">
+                            <div class="progress-bar" style="width: 85%"></div>
+                        </div>
+                        <small class="text-muted">Storage: 85% utilized</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Microsoft Defender Tab -->
+    <div class="tab-pane fade" id="defender" role="tabpanel">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-server me-2"></i>Microsoft Defender Configuration</h5>
+                        <button class="btn btn-primary btn-sm">
+                            <i class="fas fa-plus me-1"></i>Deploy New Defender
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Data Rate</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-server text-primary me-2"></i>
+                                            defender-dc1-prod
+                                        </td>
+                                        <td>eastus</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>1.2 GB/hr</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="fas fa-cog"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-server text-warning me-2"></i>
+                                            defender-dc2-staging
+                                        </td>
+                                        <td>westus</td>
+                                        <td><span class="badge bg-warning">Syncing</span></td>
+                                        <td>0.8 GB/hr</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="fas fa-cog"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <i class="fas fa-server text-success me-2"></i>
+                                            defender-aws-hybrid
+                                        </td>
+                                        <td>AWS us-west-2</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>2.1 GB/hr</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary me-1">
+                                                <i class="fas fa-cog"></i>
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-danger">
+                                                <i class="fas fa-stop"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6>Defender Metrics</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Total Defenders:</span>
+                            <span class="fw-bold">3</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Active:</span>
+                            <span class="text-success">2</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Total Data Rate:</span>
+                            <span class="text-primary">4.1 GB/hr</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Uptime:</span>
+                            <span>99.7%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h6>Quick Deploy</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">Defender Type</label>
+                            <select class="form-select form-select-sm">
+                                <option>Microsoft Defender for Cloud</option>
+                                <option>Microsoft Defender for Endpoint</option>
+                                <option>Microsoft Defender for Identity</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Target Environment</label>
+                            <select class="form-select form-select-sm">
+                                <option>Production</option>
+                                <option>Staging</option>
+                                <option>Development</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-success btn-sm w-100">
+                            <i class="fas fa-rocket me-1"></i>Deploy
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Microsoft Purview Tab -->
+    <div class="tab-pane fade" id="purview" role="tabpanel">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-robot me-2"></i>Microsoft Purview Configuration</h5>
+                        <button class="btn btn-success btn-sm">
+                            <i class="fas fa-plus me-1"></i>Create Data Map
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                                        <h6>Data Discovery</h6>
+                                        <p class="small text-muted">Automated data discovery and classification</p>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Data Sources: <strong>12</strong></small>
+                                            <span class="badge bg-success">Running</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-search fa-2x text-warning mb-2"></i>
+                                        <h6>Data Lineage</h6>
+                                        <p class="small text-muted">Automated data lineage and impact analysis</p>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Data Assets: <strong>8</strong></small>
+                                            <span class="badge bg-warning">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-cogs fa-2x text-info mb-2"></i>
+                                        <h6>Data Governance</h6>
+                                        <p class="small text-muted">Automated data governance and compliance</p>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Policies: <strong>247</strong></small>
+                                            <span class="badge bg-info">Enabled</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h6>Recent Data Maps</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Data Map</th>
+                                        <th>Trigger</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Data Classification</td>
+                                        <td>New Data Source</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>2m 34s</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Data Lineage</td>
+                                        <td>Data Asset Update</td>
+                                        <td><span class="badge bg-warning">Running</span></td>
+                                        <td>1m 12s</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6>Purview Statistics</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Total Data Maps:</span>
+                            <span class="fw-bold">28</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Data Sources:</span>
+                            <span class="text-success">147</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Data Assets:</span>
+                            <span class="text-success">97.3%</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Avg Processing Time:</span>
+                            <span>1m 45s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Microsoft AI Tab -->
+    <div class="tab-pane fade" id="ai" role="tabpanel">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-brain me-2"></i>Microsoft AI Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card border-primary">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">
+                                                <i class="fas fa-magic me-2 text-primary"></i>
+                                                Autonomous Detection
+                                            </h6>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" checked>
+                                            </div>
+                                        </div>
+                                        <p class="small text-muted">AI-powered threat detection with machine learning models</p>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-primary" style="width: 92%"></div>
+                                        </div>
+                                        <small>Accuracy: 92.4%</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-success">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">
+                                                <i class="fas fa-search me-2 text-success"></i>
+                                                Behavioral Analytics
+                                            </h6>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" checked>
+                                            </div>
+                                        </div>
+                                        <p class="small text-muted">User and entity behavior analysis for anomaly detection</p>
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-success" style="width: 88%"></div>
+                                        </div>
+                                        <small>Coverage: 88.7%</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card border-warning">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">
+                                                <i class="fas fa-robot me-2 text-warning"></i>
+                                                Duet AI Assistant
+                                            </h6>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" checked>
+                                            </div>
+                                        </div>
+                                        <p class="small text-muted">Natural language query interface for security operations</p>
+                                        <button class="btn btn-outline-warning btn-sm">
+                                            <i class="fas fa-comments me-1"></i>Open Chat
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card border-info">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <h6 class="mb-0">
+                                                <i class="fas fa-chart-line me-2 text-info"></i>
+                                                Predictive Analytics
+                                            </h6>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox">
+                                            </div>
+                                        </div>
+                                        <p class="small text-muted">Forecast potential security incidents and threats</p>
+                                        <span class="badge bg-info">Beta Feature</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6><i class="fas fa-cog me-2"></i>AI Model Configuration</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Detection Sensitivity</label>
+                                            <select class="form-select form-select-sm">
+                                                <option>Low (Fewer False Positives)</option>
+                                                <option selected>Medium (Balanced)</option>
+                                                <option>High (Maximum Detection)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label">Learning Mode</label>
+                                            <select class="form-select form-select-sm">
+                                                <option>Conservative</option>
+                                                <option selected>Adaptive</option>
+                                                <option>Aggressive</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-save me-1"></i>Save AI Configuration
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6>AI Performance Metrics</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Threats Detected:</span>
+                            <span class="fw-bold text-danger">1,247</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>False Positives:</span>
+                            <span class="text-warning">23</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Model Accuracy:</span>
+                            <span class="text-success">94.2%</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Processing Speed:</span>
+                            <span>2.3ms avg</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h6>Recent AI Detections</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="badge bg-danger me-2">HIGH</div>
+                            <small>Lateral Movement Detected</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="badge bg-warning me-2">MED</div>
+                            <small>Anomalous Login Pattern</small>
+                        </div>
+                        <div class="d-flex align-items-center mb-2">
+                            <div class="badge bg-info me-2">LOW</div>
+                            <small>Unusual Data Access</small>
+                        </div>
+                        <button class="btn btn-outline-primary btn-sm w-100 mt-2">
+                            <i class="fas fa-list me-1"></i>View All Detections
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
