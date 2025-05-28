@@ -32,7 +32,7 @@ class SplunkAnalyzer:
             'compliance_frameworks': self._analyze_compliance_frameworks(),
             'custom_configurations': self._analyze_custom_configurations(),
             'migration_complexity': self._assess_migration_complexity(),
-            'google_secops_mapping': self._map_to_google_secops()
+            'microsoft_security_mapping': self._map_to_microsoft_security()
         }
         
         return self.analysis_results
@@ -82,7 +82,7 @@ class SplunkAnalyzer:
                 'syslog': 25,
                 'api_integrations': 8
             },
-            'google_secops_compatibility': {
+            'microsoft_security_compatibility': {
                 'native_parsers_available': 35,
                 'custom_parsers_needed': 10,
                 'compatibility_score': 78
@@ -192,12 +192,12 @@ class SplunkAnalyzer:
                 'technical_team': 4,
                 'security_analysts': 2,
                 'project_manager': 1,
-                'google_secops_expert': 1
+                'microsoft_security_expert': 1
             }
         }
     
-    def _map_to_google_secops(self) -> Dict[str, Any]:
-        """Map current capabilities to Google SecOps features"""
+    def _map_to_microsoft_security(self) -> Dict[str, Any]:
+        """Map current capabilities to Microsoft Security features"""
         return {
             'chronicle_siem': {
                 'data_ingestion': {
@@ -248,7 +248,7 @@ class SplunkAnalyzer:
             self.analyze_environment()
         
         report = f"""
-# Splunk to Google SecOps Migration Assessment Report
+# Splunk to Microsoft Security Migration Assessment Report
 
 ## Executive Summary
 - **Environment**: {self.analysis_results['infrastructure']['deployment_type']} Splunk deployment
@@ -266,7 +266,7 @@ class SplunkAnalyzer:
 2. Implement Chronicle forwarders in parallel with existing infrastructure
 3. Leverage Chronicle AI for enhanced detection capabilities
 4. Plan phased migration approach to minimize disruption
-5. Train SOC team on Google SecOps interface and workflows
+5. Train SOC team on Microsoft Security interface and workflows
 
 ## Next Steps
 1. **Phase 1**: Set up Chronicle forwarders and begin data ingestion

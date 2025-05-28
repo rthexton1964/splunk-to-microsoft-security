@@ -1,17 +1,17 @@
 {% extends "base.html" %}
 
-{% block title %}Dashboard - Splunk to Microsoft Security Migration{% endblock %}
+{% block title %}Dashboard - Rex-AI-Palooza Splunk to Microsoft Security Migration{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
 <div class="hero-section">
     <h1 class="display-4 fw-bold mb-4">
         <i class="fas fa-rocket me-3"></i>
-        Splunk to Microsoft Security Migration Platform
+        Rex-AI-Palooza Splunk to Microsoft Security Migration Platform
     </h1>
     <p class="lead mb-4">
         AI-powered migration platform with comprehensive discovery, compliance mapping, and automated conversion tools.
-        Seamlessly transition from Splunk to Microsoft Security (Sentinel, Defender, Purview) with confidence and precision.
+        Seamlessly transition from Splunk to Microsoft Sentinel (SIEM/SOAR) with integrated Microsoft Defender capabilities.
     </p>
     <div class="row justify-content-center">
         <div class="col-md-8">
@@ -23,7 +23,7 @@
                     <i class="fas fa-cogs me-2"></i>Begin Migration
                 </a>
                 <a href="{{ url_for('microsoft_security') }}" class="btn btn-warning btn-lg">
-                    <i class="fab fa-microsoft me-2"></i>Configure Microsoft Security
+                    <i class="fab fa-microsoft me-2"></i>Configure Microsoft Sentinel
                 </a>
             </div>
         </div>
@@ -70,7 +70,7 @@
                             <span style="color: var(--accenture-orange);">Migration Map</span>
                         </h4>
                         <p class="mb-3">
-                            Visualize how your Splunk components map to Microsoft Security (Sentinel, Defender, Purview) with 
+                            Visualize how your Splunk components map to Microsoft Security (Sentinel, Defender) with 
                             <strong>Rex-AI-Palooza</strong> AI-powered migration utilities.
                         </p>
                         <div class="row">
@@ -175,7 +175,7 @@
                 </div>
                 <h4 class="card-title text-center">Microsoft Security Integration</h4>
                 <p class="card-text">
-                    Advanced capabilities with Microsoft Sentinel, Defender, and Purview:
+                    Advanced capabilities with Microsoft Sentinel and Defender:
                 </p>
                 
                 <h6 class="text-primary mt-3"><i class="fas fa-brain me-2"></i>Microsoft Sentinel</h6>
@@ -195,14 +195,6 @@
                     <li><i class="fas fa-check text-success me-2"></i>Automated malware analysis</li>
                     <li><i class="fas fa-check text-success me-2"></i>MITRE ATT&CK framework mapping</li>
                     <li><i class="fas fa-check text-success me-2"></i>Industry-specific threat landscape analysis</li>
-                </ul>
-                
-                <h6 class="text-info mt-3"><i class="fas fa-lock me-2"></i>Microsoft Purview</h6>
-                <ul class="list-unstyled small">
-                    <li><i class="fas fa-check text-success me-2"></i>Data discovery and classification</li>
-                    <li><i class="fas fa-check text-success me-2"></i>Automated data loss prevention</li>
-                    <li><i class="fas fa-check text-success me-2"></i>Compliance and risk management</li>
-                    <li><i class="fas fa-check text-success me-2"></i>Information protection and encryption</li>
                 </ul>
             </div>
         </div>
@@ -339,7 +331,7 @@
                     </div>
                     <div class="col-md-6 mb-3">
                         <a href="{{ url_for('microsoft_security') }}" class="btn btn-secondary w-100">
-                            <i class="fab fa-microsoft me-2"></i>Configure Microsoft Security
+                            <i class="fab fa-microsoft me-2"></i>Configure Microsoft Sentinel
                         </a>
                     </div>
                 </div>

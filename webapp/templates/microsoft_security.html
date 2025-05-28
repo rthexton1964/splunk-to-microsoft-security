@@ -15,7 +15,7 @@
                             Microsoft Security Configuration
                         </h1>
                         <p class="lead mb-0">
-                            Configure and deploy Microsoft Security (Sentinel, Defender, Purview) components with 
+                            Configure and deploy Microsoft Security (Sentinel, Defender) components with 
                             <strong style="color: var(--accenture-orange);">Rex-AI-Palooza</strong> automation
                         </p>
                     </div>
@@ -47,11 +47,6 @@
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="defender-tab" data-bs-toggle="tab" data-bs-target="#defender" type="button" role="tab">
                     <i class="fas fa-server me-2"></i>Microsoft Defender
-                </button>
-            </li>
-            <li class="nav-item" role="presentation">
-                <button class="nav-link" id="purview-tab" data-bs-toggle="tab" data-bs-target="#purview" type="button" role="tab">
-                    <i class="fas fa-robot me-2"></i>Microsoft Purview
                 </button>
             </li>
             <li class="nav-item" role="presentation">
@@ -150,7 +145,7 @@
             <div class="col-md-8">
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5><i class="fas fa-server me-2"></i>Microsoft Defender Configuration</h5>
+                        <h5><i class="fas fa-shield-alt me-2"></i>Microsoft Defender</h5>
                         <button class="btn btn-primary btn-sm">
                             <i class="fas fa-plus me-1"></i>Deploy New Defender
                         </button>
@@ -273,129 +268,6 @@
                         <button class="btn btn-success btn-sm w-100">
                             <i class="fas fa-rocket me-1"></i>Deploy
                         </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Microsoft Purview Tab -->
-    <div class="tab-pane fade" id="purview" role="tabpanel">
-        <div class="row">
-            <div class="col-md-8">
-                <div class="card">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5><i class="fas fa-robot me-2"></i>Microsoft Purview Configuration</h5>
-                        <button class="btn btn-success btn-sm">
-                            <i class="fas fa-plus me-1"></i>Create Data Map
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <div class="row mb-4">
-                            <div class="col-md-4">
-                                <div class="card border-primary">
-                                    <div class="card-body text-center">
-                                        <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
-                                        <h6>Data Discovery</h6>
-                                        <p class="small text-muted">Automated data discovery and classification</p>
-                                        <div class="d-flex justify-content-between">
-                                            <small>Data Sources: <strong>12</strong></small>
-                                            <span class="badge bg-success">Running</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="card border-warning">
-                                    <div class="card-body text-center">
-                                        <i class="fas fa-search fa-2x text-warning mb-2"></i>
-                                        <h6>Data Lineage</h6>
-                                        <p class="small text-muted">Automated data lineage and impact analysis</p>
-                                        <div class="d-flex justify-content-between">
-                                            <small>Data Assets: <strong>8</strong></small>
-                                            <span class="badge bg-warning">Active</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="card border-info">
-                                    <div class="card-body text-center">
-                                        <i class="fas fa-cogs fa-2x text-info mb-2"></i>
-                                        <h6>Data Governance</h6>
-                                        <p class="small text-muted">Automated data governance and compliance</p>
-                                        <div class="d-flex justify-content-between">
-                                            <small>Policies: <strong>247</strong></small>
-                                            <span class="badge bg-info">Enabled</span>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <h6>Recent Data Maps</h6>
-                        <div class="table-responsive">
-                            <table class="table table-sm">
-                                <thead>
-                                    <tr>
-                                        <th>Data Map</th>
-                                        <th>Trigger</th>
-                                        <th>Status</th>
-                                        <th>Duration</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Data Classification</td>
-                                        <td>New Data Source</td>
-                                        <td><span class="badge bg-success">Completed</span></td>
-                                        <td>2m 34s</td>
-                                        <td>
-                                            <button class="btn btn-sm btn-outline-primary">
-                                                <i class="fas fa-eye"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td>Data Lineage</td>
-                                        <td>Data Asset Update</td>
-                                        <td><span class="badge bg-warning">Running</span></td>
-                                        <td>1m 12s</td>
-                                        <td>
-                                            <button class="btn btn-sm btn-outline-primary">
-                                                <i class="fas fa-eye"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div class="card mb-3">
-                    <div class="card-header">
-                        <h6>Purview Statistics</h6>
-                    </div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Total Data Maps:</span>
-                            <span class="fw-bold">28</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Data Sources:</span>
-                            <span class="text-success">147</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Data Assets:</span>
-                            <span class="text-success">97.3%</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Avg Processing Time:</span>
-                            <span>1m 45s</span>
-                        </div>
                     </div>
                 </div>
             </div>

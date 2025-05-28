@@ -1,7 +1,7 @@
 # Splunk to Microsoft Security Migration Platform
 
 ## Overview
-A comprehensive migration platform designed to facilitate the transition from Splunk to Microsoft Security (Sentinel, Defender, Purview), featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
+A comprehensive migration platform designed to facilitate the transition from Splunk to Microsoft Sentinel (cloud-native SIEM/SOAR) with integrated Microsoft Defender capabilities, featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
 
 ## Key Features
 
@@ -19,14 +19,16 @@ A comprehensive migration platform designed to facilitate the transition from Sp
 - **Third-party Tool Integrations** compatibility analysis
 
 ### 🎯 **Microsoft Security Integration Capabilities**
-- **Microsoft Sentinel**: Advanced SIEM and SOAR capabilities
-  - Automated detection rule authoring with KQL
+- **Microsoft Sentinel** (SIEM/SOAR Platform): Cloud-native security information and event management with built-in SOAR
+  - Automated detection rule authoring with KQL (Kusto Query Language)
   - AI-powered log parsing and normalization
   - False positive reduction through machine learning
   - Automated correlation across Microsoft 365 and Azure
   - Natural language summaries of security incidents
   - Automated playbook generation and optimization
-- **Microsoft Defender**: Comprehensive threat protection
+  - Security orchestration, automation, and response (SOAR) capabilities
+  - Incident management and case tracking
+- **Microsoft Defender** (Endpoint & Cloud Protection): Comprehensive threat protection
   - Real-time threat actor tracking and attribution
   - Automated indicator of compromise validation
   - Automated malware analysis and classification

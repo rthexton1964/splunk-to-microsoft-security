@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Migration Map - Rex-AI-Palooza Splunk to Google SecOps{% endblock %}
+{% block title %}Migration Map - Rex-AI-Palooza Splunk to Microsoft SecOps{% endblock %}
 
 {% block content %}
 <!-- Migration Map Header -->
@@ -14,11 +14,11 @@
                             <i class="fas fa-route me-3"></i>
                             <span style="color: var(--accenture-orange);">Migration Map</span>
                         </h1>
-                        <h2 class="h3 mb-4">Splunk to Google <span style="color: var(--accenture-orange);">SecOps 2025</span> Platform Mapping</h2>
+                        <h2 class="h3 mb-4">Splunk to Microsoft <span style="color: var(--accenture-orange);">SecOps 2025</span> Platform Mapping</h2>
                         <p class="lead mb-4">
-                            Comprehensive visualization of how your legacy Splunk components map to Google's 
+                            Comprehensive visualization of how your legacy Splunk components map to Microsoft's 
                             revolutionary <strong>SecOps 2025 platform</strong>, powered by Chronicle AI, Mandiant Intelligence, 
-                            and Google's next-generation cloud security fabric for unparalleled threat detection and response.
+                            and Microsoft's next-generation cloud security fabric for unparalleled threat detection and response.
                         </p>
                         <div class="d-flex gap-3 flex-wrap">
                             <span class="badge bg-light text-dark px-3 py-2">
@@ -28,7 +28,7 @@
                                 <i class="fas fa-shield-virus me-2"></i>Mandiant Intelligence
                             </span>
                             <span class="badge bg-light text-dark px-3 py-2">
-                                <i class="fas fa-cloud me-2"></i>Google Cloud Security
+                                <i class="fas fa-cloud me-2"></i>Microsoft Cloud Security
                             </span>
                             <span class="badge bg-light text-dark px-3 py-2">
                                 <i class="fas fa-robot me-2"></i>Duet AI Integration
@@ -55,7 +55,7 @@
         <div class="card">
             <div class="card-header">
                 <h4 class="mb-0"><i class="fas fa-route me-2"></i>Comprehensive Migration Mapping</h4>
-                <p class="text-white mb-0 opacity-75">Detailed component-to-component mapping from Splunk to Google SecOps 2025 platform</p>
+                <p class="text-white mb-0 opacity-75">Detailed component-to-component mapping from Splunk to Microsoft SecOps 2025 platform</p>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -141,10 +141,10 @@
                         </div>
                     </div>
                     
-                    <!-- Google SecOps Components -->
+                    <!-- Microsoft SecOps Components -->
                     <div class="col-md-5">
                         <h5 class="mb-3" style="color: var(--accenture-green);">
-                            <i class="fab fa-google me-2"></i>Google SecOps 2025 Platform
+                            <i class="fab fa-microsoft me-2"></i>Microsoft SecOps 2025 Platform
                         </h5>
                         <div class="alert alert-success mb-3">
                             <small><strong>AI-Powered Intelligence:</strong> Revolutionary cloud-native SIEM with Chronicle AI, Mandiant Intelligence, and Duet AI delivering autonomous threat detection</small>
@@ -187,13 +187,13 @@
                             </div>
                             
                             <div class="component-group mb-4">
-                                <h6 class="fw-bold text-dark">Google Security Operations SOAR</h6>
+                                <h6 class="fw-bold text-dark">Microsoft Security Operations SOAR</h6>
                                 <ul class="list-unstyled ms-3">
                                     <li><i class="fas fa-magic text-primary me-2"></i>AI-Enhanced Playbook Generation</li>
                                     <li><i class="fas fa-robot text-secondary me-2"></i>Automated Incident Response</li>
                                     <li><i class="fas fa-workflow text-info me-2"></i>Cloud-Native Workflow Engine</li>
                                     <li><i class="fas fa-lightning-bolt text-warning me-2"></i>Real-time Response Orchestration</li>
-                                    <li><i class="fas fa-puzzle-piece text-danger me-2"></i>Native Google Cloud Integration</li>
+                                    <li><i class="fas fa-puzzle-piece text-danger me-2"></i>Native Microsoft Cloud Integration</li>
                                     <li><i class="fas fa-brain text-success me-2"></i>Self-Learning Response Actions</li>
                                 </ul>
                             </div>
@@ -202,7 +202,7 @@
                         <!-- Enhanced Features Box -->
                         <div class="migration-target mt-3">
                             <div class="component-group mb-4" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-left: 4px solid #4285F4; padding: 15px; border-radius: 8px;">
-                                <h6 class="fw-bold text-dark">🚀 Google SecOps 2025 Enhancements</h6>
+                                <h6 class="fw-bold text-dark">🚀 Microsoft SecOps 2025 Enhancements</h6>
                                 <ul class="list-unstyled ms-3">
                                     <li><i class="fas fa-robot text-primary me-2"></i><strong>Duet AI Integration:</strong> Natural language security queries</li>
                                     <li><i class="fas fa-brain text-success me-2"></i><strong>Chronicle AI:</strong> Autonomous threat detection & response</li>
@@ -406,8 +406,8 @@
                     <a href="{{ url_for('conversion') }}" class="btn btn-success btn-lg">
                         <i class="fas fa-exchange-alt me-2"></i>Begin Migration
                     </a>
-                    <a href="{{ url_for('google_secops') }}" class="btn btn-warning btn-lg">
-                        <i class="fab fa-google me-2"></i>Configure SecOps
+                    <a href="{{ url_for('microsoft_security') }}" class="btn btn-warning btn-lg">
+                        <i class="fab fa-microsoft me-2"></i>Configure Microsoft Security
                     </a>
                     <button class="btn btn-info btn-lg" onclick="downloadMigrationGuide()">
                         <i class="fas fa-download me-2"></i>Download Guide
@@ -422,13 +422,13 @@
 function downloadMigrationGuide() {
     // Mock download functionality
     const data = {
-        title: "Google SecOps Migration Guide",
+        title: "Microsoft SecOps Migration Guide",
         version: "2025.1",
         components: {
             chronicle_ai: "Autonomous threat detection and response",
             mandiant_intelligence: "Global threat intelligence integration",
             duet_ai: "Natural language security operations",
-            cloud_security_fabric: "Unified Google Cloud security"
+            cloud_security_fabric: "Unified Microsoft Cloud security"
         },
         compatibility: {
             data_sources: "92%",
@@ -444,7 +444,7 @@ function downloadMigrationGuide() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'google_secops_migration_guide.json';
+    a.download = 'microsoft_secops_migration_guide.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

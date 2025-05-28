@@ -1,8 +1,7 @@
 """
 Splunk to Microsoft Security Migration Platform
-Main Flask Application
 
-This application provides a comprehensive platform for migrating from Splunk to Microsoft Security (Sentinel, Defender, Purview),
+This application provides a comprehensive platform for migrating from Splunk to Microsoft Security (Sentinel, Defender),
 featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
 """
 
