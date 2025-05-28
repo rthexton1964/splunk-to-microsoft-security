@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Incident Report Generator for Google SecOps Migration Platform
+Incident Report Generator for Microsoft Security Migration Platform
 
 This module generates comprehensive incident reports from threat hunting results
 and security events detected by the MCP agent.

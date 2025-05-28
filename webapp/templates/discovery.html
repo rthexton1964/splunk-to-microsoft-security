@@ -6,7 +6,7 @@
 <div class="page-header text-center">
     <div class="container">
         <h1><i class="fas fa-search me-3"></i>Legacy Splunk Environment Discovery</h1>
-        <p class="lead">Comprehensive discovery and mapping of your current Splunk infrastructure for Google SecOps migration</p>
+        <p class="lead">Comprehensive discovery and mapping of your current Splunk infrastructure for Microsoft Security migration</p>
     </div>
 </div>
 
@@ -39,9 +39,9 @@
                         </div>
                         <div class="mb-3">
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="includeCustomParsers" checked>
-                                <label class="form-check-label" for="includeCustomParsers">
-                                    Include Custom Parsers
+                                <input class="form-check-input" type="checkbox" id="includeCustomDataConnectors" checked>
+                                <label class="form-check-label" for="includeCustomDataConnectors">
+                                    Include Custom Data Connectors & Parsers
                                 </label>
                             </div>
                             <div class="form-check">
@@ -98,27 +98,23 @@
                                 <h6>Discovery Phases:</h6>
                                 <ul class="list-group list-group-flush" id="discoveryPhases">
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        Security Frameworks
-                                        <span class="status-badge status-idle" id="status-frameworks">Pending</span>
+                                        KQL Analytics Rules
+                                        <span class="status-badge status-idle" id="status-kql">Pending</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        Data Connectors & Parsers
+                                        <span class="status-badge status-idle" id="status-connectors">Pending</span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
                                         MITRE ATT&CK Mapping
                                         <span class="status-badge status-idle" id="status-mitre">Pending</span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        Detection Rules
-                                        <span class="status-badge status-idle" id="status-rules">Pending</span>
-                                    </li>
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        Custom Parsers
-                                        <span class="status-badge status-idle" id="status-parsers">Pending</span>
-                                    </li>
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
                                         Compliance Requirements
                                         <span class="status-badge status-idle" id="status-compliance">Pending</span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        Google SecOps Mapping
+                                        Microsoft Security Mapping
                                         <span class="status-badge status-idle" id="status-mapping">Pending</span>
                                     </li>
                                 </ul>
@@ -135,7 +131,7 @@
                                     <div class="col-6">
                                         <div class="metric-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 15px;">
                                             <div class="metric-number" style="font-size: 1.5rem;" id="parsersFound">0</div>
-                                            <div class="metric-label">Parsers Found</div>
+                                            <div class="metric-label">Data Connectors Found</div>
                                         </div>
                                     </div>
                                 </div>
@@ -194,7 +190,7 @@
                             </button>
                         </li>
                         <li class="nav-item" role="presentation">
-                            <button class="nav-link" id="chronicle-tab" data-bs-toggle="tab" data-bs-target="#chronicle" type="button" role="tab">Microsoft Security Mapping</button>
+                            <button class="nav-link" id="microsoft-security-tab" data-bs-toggle="tab" data-bs-target="#microsoft-security" type="button" role="tab">Microsoft Security Mapping</button>
                         </li>
                     </ul>
 
@@ -211,7 +207,7 @@
                                                 <td><span class="badge bg-primary">247</span></td>
                                             </tr>
                                             <tr>
-                                                <td><strong>Custom Parsers:</strong></td>
+                                                <td><strong>Data Connectors & Parsers:</strong></td>
                                                 <td><span class="badge bg-info">34</span></td>
                                             </tr>
                                             <tr>
@@ -364,7 +360,7 @@
                                         </div>
                                     </div>
                                     <div class="col-md-4">
-                                        <div class="card">
+                                        <div class="card mb-3">
                                             <div class="card-header">
                                                 <h6><i class="fas fa-chart-pie me-2"></i>Coverage Summary</h6>
                                             </div>
@@ -387,9 +383,67 @@
                                                         <span class="text-success">75%</span>
                                                     </div>
                                                 </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="card">
+                                            <div class="card-header">
+                                                <h6><i class="fas fa-arrow-up me-2"></i>Migration Benefits</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <ul class="list-unstyled">
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-chart-line text-success me-2"></i>
+                                                        <small>Automated Compliance Reporting</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-clock text-primary me-2"></i>
+                                                        <small>Real-time Compliance Monitoring</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-shield-alt text-info me-2"></i>
+                                                        <small>Enhanced Security Controls</small>
+                                                    </li>
+                                                    <li class="mb-2">
+                                                        <i class="fas fa-microsoft text-warning me-2"></i>
+                                                        <small>Microsoft Cloud Native Integration</small>
+                                                    </li>
+                                                </ul>
                                                 <button class="btn btn-primary btn-sm w-100">
                                                     <i class="fas fa-download me-1"></i>Export Framework Report
                                                 </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-4">
+                                    <div class="col-12">
+                                        <div class="card border-success">
+                                            <div class="card-header bg-success text-white">
+                                                <h6 class="mb-0"><i class="fas fa-rocket me-2"></i>Microsoft Security Compliance Enhancements</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <h6>Enhanced Capabilities:</h6>
+                                                        <ul class="list-unstyled">
+                                                            <li><i class="fas fa-robot text-primary me-2"></i>AI-Powered Compliance Monitoring</li>
+                                                            <li><i class="fas fa-chart-bar text-success me-2"></i>Automated Evidence Collection</li>
+                                                            <li><i class="fas fa-file-alt text-info me-2"></i>Dynamic Report Generation</li>
+                                                            <li><i class="fas fa-bell text-warning me-2"></i>Real-time Violation Alerts</li>
+                                                        </ul>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <h6>Additional Frameworks Available:</h6>
+                                                        <ul class="list-unstyled">
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>ISO 27001 Monitoring</li>
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>NIST Cybersecurity Framework</li>
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>CIS Controls</li>
+                                                            <li><i class="fas fa-plus text-primary me-2"></i>Custom Compliance Frameworks</li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -798,10 +852,10 @@
                                                     <div class="col-md-6">
                                                         <h6>Enhanced Capabilities:</h6>
                                                         <ul class="list-unstyled">
-                                                            <li><i class="fas fa-robot text-primary me-2"></i>AI-Powered Compliance Monitoring</li>
-                                                            <li><i class="fas fa-chart-bar text-success me-2"></i>Automated Evidence Collection</li>
-                                                            <li><i class="fas fa-file-alt text-info me-2"></i>Dynamic Report Generation</li>
-                                                            <li><i class="fas fa-bell text-warning me-2"></i>Real-time Violation Alerts</li>
+                                                            <li><i class="fas fa-robot text-primary me-2"></i>AI-Enhanced Playbook Optimization</li>
+                                                            <li><i class="fas fa-lightning-bolt text-warning me-2"></i>Real-time Response Orchestration</li>
+                                                            <li><i class="fas fa-microsoft text-success me-2"></i>Native Microsoft Cloud Integration</li>
+                                                            <li><i class="fas fa-robot text-info me-2"></i>Microsoft Security Automation</li>
                                                         </ul>
                                                     </div>
                                                     <div class="col-md-6">
@@ -965,7 +1019,7 @@
                                     <div class="col-md-3">
                                         <div class="card border-success">
                                             <div class="card-body text-center">
-                                                <h5 class="text-success">Custom Parsers</h5>
+                                                <h5 class="text-success">Data Connectors & Parsers</h5>
                                                 <div class="progress mb-2">
                                                     <div class="progress-bar bg-success" style="width: 85%"></div>
                                                 </div>
@@ -1020,7 +1074,7 @@
                                                                 <td><i class="fas fa-check text-success"></i></td>
                                                             </tr>
                                                             <tr>
-                                                                <td>Custom Parsers</td>
+                                                                <td>Data Connectors & Parsers</td>
                                                                 <td><span class="badge bg-success">Complete</span></td>
                                                                 <td><i class="fas fa-check text-success"></i></td>
                                                             </tr>
@@ -1088,8 +1142,8 @@
                         </div>
 
                         <!-- Microsoft Security Mapping Tab -->
-                        <div class="tab-pane fade" id="chronicle" role="tabpanel">
-                            <div id="chronicleContent">
+                        <div class="tab-pane fade" id="microsoft-security" role="tabpanel">
+                            <div id="microsoftSecurityContent">
                                 <div class="row mb-4">
                                     <div class="col-12">
                                         <div class="alert alert-info">
@@ -1239,7 +1293,6 @@
                 </div>
             </div>
         </div>
-    </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -1269,10 +1322,9 @@ document.addEventListener('DOMContentLoaded', function() {
         discoveryProgress.style.display = 'block';
 
         const phases = [
-            { id: 'frameworks', name: 'Security Frameworks', duration: 2000 },
-            { id: 'mitre', name: 'MITRE ATT&CK Mapping', duration: 3000 },
-            { id: 'rules', name: 'Detection Rules', duration: 4000 },
-            { id: 'parsers', name: 'Custom Parsers', duration: 2500 },
+            { id: 'kql', name: 'KQL Analytics Rules', duration: 2000 },
+            { id: 'connectors', name: 'Data Connectors & Parsers', duration: 3000 },
+            { id: 'mitre', name: 'MITRE ATT&CK Mapping', duration: 4000 },
             { id: 'compliance', name: 'Compliance Requirements', duration: 3500 },
             { id: 'mapping', name: 'Microsoft Security Mapping', duration: 3000 }
         ];
@@ -1303,10 +1355,10 @@ document.addEventListener('DOMContentLoaded', function() {
                     overallProgress.setAttribute('aria-valuenow', totalProgress);
 
                     // Update statistics
-                    if (phase.id === 'rules') {
+                    if (phase.id === 'kql') {
                         document.getElementById('rulesFound').textContent = '156';
                     }
-                    if (phase.id === 'parsers') {
+                    if (phase.id === 'connectors') {
                         document.getElementById('parsersFound').textContent = '23';
                     }
 
@@ -1332,7 +1384,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const overviewTable = document.getElementById('overviewTable');
         overviewTable.innerHTML = `
             <tr><td><strong>Total Detection Rules:</strong></td><td>156</td></tr>
-            <tr><td><strong>Custom Parsers:</strong></td><td>23</td></tr>
+            <tr><td><strong>Data Connectors & Parsers:</strong></td><td>23</td></tr>
             <tr><td><strong>Data Sources:</strong></td><td>24</td></tr>
             <tr><td><strong>MITRE Techniques:</strong></td><td>89</td></tr>
             <tr><td><strong>Compliance Frameworks:</strong></td><td>5</td></tr>
@@ -1351,7 +1403,7 @@ function exportResults() {
     const data = {
         discovery_summary: {
             total_rules: 156,
-            custom_parsers: 23,
+            custom_data_connectors: 23,
             data_sources: 24,
             mitre_techniques: 89,
             compliance_frameworks: 5,

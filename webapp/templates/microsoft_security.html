@@ -11,11 +11,11 @@
                 <div class="row align-items-center">
                     <div class="col-md-8">
                         <h1 class="mb-3">
-                            <i class="fab fa-microsoft me-3"></i>
+                            <i class="fas fa-shield-alt me-3"></i>
                             Microsoft Security Configuration
                         </h1>
                         <p class="lead mb-0">
-                            Configure and deploy Microsoft Security (Sentinel, Defender) components with 
+                            Configure and deploy Microsoft Security components with 
                             <strong style="color: var(--accenture-orange);">Rex-AI-Palooza</strong> automation
                         </p>
                     </div>
@@ -25,7 +25,7 @@
                                 <i class="fas fa-check me-1"></i>Connected
                             </span>
                             <span class="badge bg-light text-dark px-3 py-2">
-                                <i class="fas fa-cloud me-1"></i>Azure Tenant: security-prod-2025
+                                <i class="fas fa-cloud me-1"></i>Azure Tenant: ms-security-prod-2025
                             </span>
                         </div>
                     </div>
@@ -38,20 +38,25 @@
 <!-- Configuration Tabs -->
 <div class="row mb-4">
     <div class="col-12">
-        <ul class="nav nav-tabs" id="secopsTab" role="tablist">
+        <ul class="nav nav-tabs" id="securityTab" role="tablist">
             <li class="nav-item" role="presentation">
                 <button class="nav-link active" id="sentinel-tab" data-bs-toggle="tab" data-bs-target="#sentinel" type="button" role="tab">
                     <i class="fas fa-database me-2"></i>Microsoft Sentinel
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="defender-tab" data-bs-toggle="tab" data-bs-target="#defender" type="button" role="tab">
-                    <i class="fas fa-server me-2"></i>Microsoft Defender
+                <button class="nav-link" id="data-connectors-tab" data-bs-toggle="tab" data-bs-target="#data-connectors" type="button" role="tab">
+                    <i class="fas fa-server me-2"></i>Data Connectors
                 </button>
             </li>
             <li class="nav-item" role="presentation">
-                <button class="nav-link" id="ai-tab" data-bs-toggle="tab" data-bs-target="#ai" type="button" role="tab">
-                    <i class="fas fa-brain me-2"></i>Microsoft AI
+                <button class="nav-link" id="defender-tab" data-bs-toggle="tab" data-bs-target="#defender" type="button" role="tab">
+                    <i class="fas fa-shield-alt me-2"></i>Microsoft Defender
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="copilot-tab" data-bs-toggle="tab" data-bs-target="#copilot" type="button" role="tab">
+                    <i class="fas fa-brain me-2"></i>Microsoft Copilot
                 </button>
             </li>
         </ul>
@@ -59,7 +64,7 @@
 </div>
 
 <!-- Tab Content -->
-<div class="tab-content" id="secopsTabContent">
+<div class="tab-content" id="securityTabContent">
     <!-- Microsoft Sentinel Tab -->
     <div class="tab-pane fade show active" id="sentinel" role="tabpanel">
         <div class="row">
@@ -69,42 +74,42 @@
                         <h5><i class="fas fa-database me-2"></i>Microsoft Sentinel Configuration</h5>
                     </div>
                     <div class="card-body">
-                        <form>
-                            <div class="row mb-3">
-                                <div class="col-md-6">
-                                    <label class="form-label">Instance Region</label>
-                                    <select class="form-select">
-                                        <option selected>eastus</option>
-                                        <option>westus</option>
-                                        <option>northeurope</option>
-                                        <option>australiaeast</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label">Data Retention (Days)</label>
-                                    <select class="form-select">
-                                        <option>90</option>
-                                        <option>180</option>
-                                        <option selected>365</option>
-                                        <option>730</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="mb-3">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
                                 <label class="form-label">Workspace ID</label>
-                                <input type="text" class="form-control" value="sentinel-workspace-12345" readonly>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-id-card"></i></span>
+                                    <input type="text" class="form-control" value="ms-sentinel-workspace-12345" readonly>
+                                </div>
                             </div>
-                            <div class="mb-3">
+                            <div class="col-md-6">
                                 <label class="form-label">API Endpoint</label>
-                                <input type="text" class="form-control" value="https://management.azure.com" readonly>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fas fa-link"></i></span>
+                                    <input type="text" class="form-control" value="https://management.azure.com/subscriptions" readonly>
+                                </div>
                             </div>
-                            <button type="button" class="btn btn-primary me-2">
-                                <i class="fas fa-save me-1"></i>Save Configuration
-                            </button>
-                            <button type="button" class="btn btn-success">
-                                <i class="fas fa-play me-1"></i>Test Connection
-                            </button>
-                        </form>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Region</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-globe"></i></span>
+                                <input type="text" class="form-control" value="East US 2" readonly>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Subscription</label>
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                                <input type="text" class="form-control" value="Production-Security-001" readonly>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-primary me-2">
+                            <i class="fas fa-save me-1"></i>Save Configuration
+                        </button>
+                        <button type="button" class="btn btn-success">
+                            <i class="fas fa-play me-1"></i>Test Connection
+                        </button>
                     </div>
                 </div>
             </div>
@@ -139,15 +144,15 @@
             </div>
         </div>
     </div>
-    <!-- Microsoft Defender Tab -->
-    <div class="tab-pane fade" id="defender" role="tabpanel">
+    <!-- Data Connectors Tab -->
+    <div class="tab-pane fade" id="data-connectors" role="tabpanel">
         <div class="row">
             <div class="col-md-8">
                 <div class="card">
                     <div class="card-header d-flex justify-content-between align-items-center">
-                        <h5><i class="fas fa-shield-alt me-2"></i>Microsoft Defender</h5>
+                        <h5><i class="fas fa-server me-2"></i>Data Connectors</h5>
                         <button class="btn btn-primary btn-sm">
-                            <i class="fas fa-plus me-1"></i>Deploy New Defender
+                            <i class="fas fa-plus me-1"></i>Deploy New Connector
                         </button>
                     </div>
                     <div class="card-body">
@@ -166,9 +171,9 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-server text-primary me-2"></i>
-                                            defender-dc1-prod
+                                            connector-dc1-prod
                                         </td>
-                                        <td>eastus</td>
+                                        <td>us-central1-a</td>
                                         <td><span class="badge bg-success">Active</span></td>
                                         <td>1.2 GB/hr</td>
                                         <td>
@@ -183,9 +188,9 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-server text-warning me-2"></i>
-                                            defender-dc2-staging
+                                            connector-dc2-staging
                                         </td>
-                                        <td>westus</td>
+                                        <td>us-east1-b</td>
                                         <td><span class="badge bg-warning">Syncing</span></td>
                                         <td>0.8 GB/hr</td>
                                         <td>
@@ -200,7 +205,7 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-server text-success me-2"></i>
-                                            defender-aws-hybrid
+                                            connector-aws-hybrid
                                         </td>
                                         <td>AWS us-west-2</td>
                                         <td><span class="badge bg-success">Active</span></td>
@@ -223,11 +228,11 @@
             <div class="col-md-4">
                 <div class="card mb-3">
                     <div class="card-header">
-                        <h6>Defender Metrics</h6>
+                        <h6>Connector Metrics</h6>
                     </div>
                     <div class="card-body">
                         <div class="d-flex justify-content-between mb-2">
-                            <span>Total Defenders:</span>
+                            <span>Total Connectors:</span>
                             <span class="fw-bold">3</span>
                         </div>
                         <div class="d-flex justify-content-between mb-2">
@@ -250,11 +255,11 @@
                     </div>
                     <div class="card-body">
                         <div class="mb-3">
-                            <label class="form-label">Defender Type</label>
+                            <label class="form-label">Connector Type</label>
                             <select class="form-select form-select-sm">
-                                <option>Microsoft Defender for Cloud</option>
-                                <option>Microsoft Defender for Endpoint</option>
-                                <option>Microsoft Defender for Identity</option>
+                                <option>Azure Sentinel Connector</option>
+                                <option>Syslog Connector</option>
+                                <option>Cloud Function Connector</option>
                             </select>
                         </div>
                         <div class="mb-3">
@@ -274,13 +279,136 @@
         </div>
     </div>
 
-    <!-- Microsoft AI Tab -->
-    <div class="tab-pane fade" id="ai" role="tabpanel">
+    <!-- Microsoft Defender Tab -->
+    <div class="tab-pane fade" id="defender" role="tabpanel">
+        <div class="row">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-shield-alt me-2"></i>Microsoft Defender Automation Agents</h5>
+                        <button class="btn btn-success btn-sm">
+                            <i class="fas fa-plus me-1"></i>Create Playbook
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-shield-alt fa-2x text-primary mb-2"></i>
+                                        <h6>Incident Response</h6>
+                                        <p class="small text-muted">Automated threat containment and response workflows</p>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Active Playbooks: <strong>12</strong></small>
+                                            <span class="badge bg-success">Running</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-search fa-2x text-warning mb-2"></i>
+                                        <h6>Threat Hunting</h6>
+                                        <p class="small text-muted">AI-powered threat detection and investigation automation</p>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Active Hunts: <strong>8</strong></small>
+                                            <span class="badge bg-warning">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card border-info">
+                                    <div class="card-body text-center">
+                                        <i class="fas fa-cogs fa-2x text-info mb-2"></i>
+                                        <h6>Enrichment</h6>
+                                        <p class="small text-muted">Automated IOC enrichment and context gathering</p>
+                                        <div class="d-flex justify-content-between">
+                                            <small>Enrichments: <strong>247/day</strong></small>
+                                            <span class="badge bg-info">Enabled</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h6>Recent Playbook Executions</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Playbook</th>
+                                        <th>Trigger</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Malware Containment</td>
+                                        <td>High Severity Alert</td>
+                                        <td><span class="badge bg-success">Completed</span></td>
+                                        <td>2m 34s</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Phishing Investigation</td>
+                                        <td>Email Alert</td>
+                                        <td><span class="badge bg-warning">Running</span></td>
+                                        <td>1m 12s</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h6>Defender Statistics</h6>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Total Playbooks:</span>
+                            <span class="fw-bold">28</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Executions Today:</span>
+                            <span class="text-success">147</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Success Rate:</span>
+                            <span class="text-success">97.3%</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Avg Response Time:</span>
+                            <span>1m 45s</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Microsoft Copilot Tab -->
+    <div class="tab-pane fade" id="copilot" role="tabpanel">
         <div class="row">
             <div class="col-md-8">
                 <div class="card">
                     <div class="card-header">
-                        <h5><i class="fas fa-brain me-2"></i>Microsoft AI Configuration</h5>
+                        <h5><i class="fas fa-brain me-2"></i>Microsoft Copilot Configuration</h5>
                     </div>
                     <div class="card-body">
                         <div class="row mb-4">
@@ -332,16 +460,16 @@
                                     <div class="card-body">
                                         <div class="d-flex justify-content-between align-items-center mb-3">
                                             <h6 class="mb-0">
-                                                <i class="fas fa-robot me-2 text-warning"></i>
-                                                Duet AI Assistant
+                                                <i class="fas fa-shield-alt me-2 text-warning"></i>
+                                                Microsoft Security Copilot
                                             </h6>
                                             <div class="form-check form-switch">
                                                 <input class="form-check-input" type="checkbox" checked>
                                             </div>
                                         </div>
-                                        <p class="small text-muted">Natural language query interface for security operations</p>
+                                        <p class="small text-muted">AI-powered security assistant with advanced threat hunting and incident response capabilities</p>
                                         <button class="btn btn-outline-warning btn-sm">
-                                            <i class="fas fa-comments me-1"></i>Open Chat
+                                            <i class="fas fa-robot me-1"></i>Launch Copilot
                                         </button>
                                     </div>
                                 </div>
@@ -365,87 +493,137 @@
                             </div>
                         </div>
                         
-                        <div class="card bg-light">
-                            <div class="card-body">
-                                <h6><i class="fas fa-cog me-2"></i>AI Model Configuration</h6>
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Detection Sensitivity</label>
-                                            <select class="form-select form-select-sm">
-                                                <option>Low (Fewer False Positives)</option>
-                                                <option selected>Medium (Balanced)</option>
-                                                <option>High (Maximum Detection)</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="mb-3">
-                                            <label class="form-label">Learning Mode</label>
-                                            <select class="form-select form-select-sm">
-                                                <option>Conservative</option>
-                                                <option selected>Adaptive</option>
-                                                <option>Aggressive</option>
-                                            </select>
-                                        </div>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <h6>AI Features</h6>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" id="threatDetection" checked>
+                                    <label class="form-check-label" for="threatDetection">
+                                        Advanced Threat Detection
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" id="incidentSummary" checked>
+                                    <label class="form-check-label" for="incidentSummary">
+                                        Incident Summarization
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" id="huntingQueries">
+                                    <label class="form-check-label" for="huntingQueries">
+                                        Guided Hunting Queries
+                                    </label>
+                                </div>
+                                <div class="form-check form-switch mb-2">
+                                    <input class="form-check-input" type="checkbox" id="kqlAssistant" checked>
+                                    <label class="form-check-label" for="kqlAssistant">
+                                        KQL Query Assistant
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h6>Model Configuration</h6>
+                                <div class="mb-3">
+                                    <label class="form-label">AI Model Version</label>
+                                    <select class="form-select">
+                                        <option selected>GPT-4 Turbo (Latest)</option>
+                                        <option>GPT-4</option>
+                                        <option>GPT-3.5 Turbo</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Confidence Threshold</label>
+                                    <input type="range" class="form-range" min="0" max="100" value="85" id="confidenceRange">
+                                    <div class="d-flex justify-content-between">
+                                        <small>0%</small>
+                                        <small id="confidenceValue">85%</small>
+                                        <small>100%</small>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary btn-sm">
-                                    <i class="fas fa-save me-1"></i>Save AI Configuration
-                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Performance Metrics -->
+                        <div class="card bg-light">
+                            <div class="card-header">
+                                <h6><i class="fas fa-chart-bar me-2"></i>Microsoft Copilot Performance</h6>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-3">
+                                        <h5 class="text-success">94%</h5>
+                                        <small>Threat Detection Accuracy</small>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="text-info">2.3s</h5>
+                                        <small>Average Response Time</small>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="text-warning">78%</h5>
+                                        <small>False Positive Reduction</small>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <h5 class="text-primary">156</h5>
+                                        <small>Queries Processed Today</small>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- Recent AI Activity -->
             <div class="col-md-4">
-                <div class="card mb-3">
-                    <div class="card-header">
-                        <h6>AI Performance Metrics</h6>
-                    </div>
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Threats Detected:</span>
-                            <span class="fw-bold text-danger">1,247</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>False Positives:</span>
-                            <span class="text-warning">23</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Model Accuracy:</span>
-                            <span class="text-success">94.2%</span>
-                        </div>
-                        <div class="d-flex justify-content-between mb-2">
-                            <span>Processing Speed:</span>
-                            <span>2.3ms avg</span>
-                        </div>
-                    </div>
-                </div>
-                
                 <div class="card">
                     <div class="card-header">
-                        <h6>Recent AI Detections</h6>
+                        <h6>Recent Copilot Activity</h6>
                     </div>
                     <div class="card-body">
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="badge bg-danger me-2">HIGH</div>
-                            <small>Lateral Movement Detected</small>
+                        <div class="list-group list-group-flush">
+                            <div class="list-group-item border-0 px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">Threat Hunt Query</h6>
+                                        <p class="mb-1 small text-muted">Generated KQL for suspicious PowerShell activity</p>
+                                        <small class="text-muted">2 minutes ago</small>
+                                    </div>
+                                    <span class="badge bg-success">Success</span>
+                                </div>
+                            </div>
+                            <div class="list-group-item border-0 px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">Incident Summary</h6>
+                                        <p class="mb-1 small text-muted">Summarized multi-stage attack incident</p>
+                                        <small class="text-muted">15 minutes ago</small>
+                                    </div>
+                                    <span class="badge bg-success">Success</span>
+                                </div>
+                            </div>
+                            <div class="list-group-item border-0 px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="mb-1">Analytics Rule</h6>
+                                        <p class="mb-1 small text-muted">Created rule for lateral movement detection</p>
+                                        <small class="text-muted">1 hour ago</small>
+                                    </div>
+                                    <span class="badge bg-success">Success</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="badge bg-warning me-2">MED</div>
-                            <small>Anomalous Login Pattern</small>
-                        </div>
-                        <div class="d-flex align-items-center mb-2">
-                            <div class="badge bg-info me-2">LOW</div>
-                            <small>Unusual Data Access</small>
-                        </div>
-                        <button class="btn btn-outline-primary btn-sm w-100 mt-2">
-                            <i class="fas fa-list me-1"></i>View All Detections
-                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
+
+<script>
+// Update confidence value display
+document.getElementById('confidenceRange').addEventListener('input', function() {
+    document.getElementById('confidenceValue').textContent = this.value + '%';
+});
+</script>
+
 {% endblock %}

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-{% block title %}Migration - Splunk to Google SecOps{% endblock %}
+{% block title %}Migration - Splunk to Microsoft Security{% endblock %}
 
 {% block content %}
 <div class="page-header text-center">
     <div class="container">
         <h1><i class="fas fa-exchange-alt me-3"></i>Migration Utility</h1>
-        <p class="lead">Migrate Splunk data formats to Google SecOps compatible formats</p>
+        <p class="lead">Migrate Splunk data formats to Microsoft Security compatible formats</p>
     </div>
 </div>
 
@@ -43,12 +43,12 @@
                         <div class="mb-3">
                             <label for="outputFormat" class="form-label">Output Format</label>
                             <select class="form-select" id="outputFormat">
-                                <option value="chronicle_json">Chronicle SIEM JSON</option>
-                                <option value="chronicle_udf">Chronicle UDF Format</option>
-                                <option value="secops_workflow">SecOps Workflow JSON</option>
-                                <option value="mandiant_intel">Mandiant Intelligence Format</option>
-                                <option value="cloud_logging">Cloud Logging Format</option>
-                                <option value="security_command_center">Security Command Center</option>
+                                <option value="sentinel_json">Microsoft Sentinel JSON</option>
+                                <option value="sentinel_kql">Microsoft Sentinel KQL Format</option>
+                                <option value="defender_workflow">Microsoft Defender Workflow JSON</option>
+                                <option value="threat_intelligence">Microsoft Threat Intelligence Format</option>
+                                <option value="azure_logging">Azure Monitor Logs Format</option>
+                                <option value="security_center">Microsoft Defender for Cloud</option>
                                 <option value="custom_schema">Custom Schema</option>
                             </select>
                         </div>
@@ -60,7 +60,7 @@
                                 <option value="soar_playbooks">SOAR Playbooks</option>
                                 <option value="automation_workflows">Automation Workflows</option>
                                 <option value="response_procedures">Response Procedures</option>
-                                <option value="custom_parsers">Custom Parsers</option>
+                                <option value="custom_parsers">Data Connectors & Parsers</option>
                                 <option value="dashboards">Dashboards & Reports</option>
                                 <option value="search_queries">Search Queries</option>
                                 <option value="field_mappings">Field Mappings</option>
@@ -96,14 +96,14 @@
                 </div>
             </div>
             
-            <!-- Chronicle AI Configuration -->
-            <div class="card mt-4" id="chronicleConfig" style="display: none;">
+            <!-- Microsoft Security Configuration -->
+            <div class="card mt-4" id="microsoftSecurityConfig" style="display: none;">
                 <div class="card-header" style="background: linear-gradient(135deg, #A100FF, #0066CC);">
-                    <h6 class="mb-0 text-white"><i class="fab fa-google me-2"></i>Chronicle AI Enhancement Settings</h6>
+                    <h6 class="mb-0 text-white"><i class="fas fa-brain me-2"></i>Microsoft Security AI Enhancement Settings</h6>
                 </div>
                 <div class="card-body">
                     <div class="alert alert-info">
-                        <small><i class="fas fa-info-circle me-2"></i>Configure Chronicle AI settings for enhanced detection and analysis</small>
+                        <small><i class="fas fa-info-circle me-2"></i>Configure Microsoft Security settings for enhanced detection and analysis</small>
                     </div>
                     
                     <div class="mb-3">
@@ -117,7 +117,7 @@
                     </div>
                     
                     <div class="mb-3">
-                        <label for="mandiantIntel" class="form-label">Mandiant Intelligence Integration</label>
+                        <label for="mandiantIntel" class="form-label">Microsoft Threat Intelligence Integration</label>
                         <select class="form-select form-select-sm" id="mandiantIntel">
                             <option value="none">No Integration</option>
                             <option value="basic">Basic Threat Intel</option>
@@ -170,7 +170,7 @@
                             <thead>
                                 <tr>
                                     <th>Splunk Field</th>
-                                    <th>Chronicle Field</th>
+                                    <th>Microsoft Security Field</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -184,7 +184,7 @@
                             </tbody>
                         </table>
                     </div>
-                    <small class="text-muted">Field mappings will be applied automatically using Chronicle UDM</small>
+                    <small class="text-muted">Field mappings will be applied automatically using Microsoft Security UDM</small>
                 </div>
             </div>
         </div>
@@ -222,7 +222,7 @@
                                         <span class="status-badge status-idle" id="status-mapping">Pending</span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        Chronicle Transformation
+                                        Microsoft Security Transformation
                                         <span class="status-badge status-idle" id="status-transformation">Pending</span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
@@ -322,7 +322,7 @@
                                         </div>
                                     </div>
                                     <div class="mb-2">
-                                        <small class="text-muted">Chronicle UDM Compliance:</small>
+                                        <small class="text-muted">Microsoft Security UDM Compliance:</small>
                                         <div class="progress mb-1">
                                             <div class="progress-bar bg-info" style="width: 88%">88%</div>
                                         </div>
@@ -348,8 +348,8 @@
                                 </div>
                                 <div class="card-body">
                                     <div class="d-grid gap-2">
-                                        <button class="btn btn-outline-primary btn-sm" onclick="downloadFile('chronicle_rules.json')">
-                                            <i class="fas fa-download me-2"></i>Chronicle Rules (JSON)
+                                        <button class="btn btn-outline-primary btn-sm" onclick="downloadFile('microsoft_security_rules.json')">
+                                            <i class="fas fa-download me-2"></i>Microsoft Security Rules (JSON)
                                         </button>
                                         <button class="btn btn-outline-success btn-sm" onclick="downloadFile('field_mappings.csv')">
                                             <i class="fas fa-download me-2"></i>Field Mappings (CSV)
@@ -389,7 +389,7 @@
                                             <tbody id="migrationResultsTable">
                                                 <tr>
                                                     <td>Failed Login Detection</td>
-                                                    <td>Chronicle UDM</td>
+                                                    <td>Microsoft Security UDM</td>
                                                     <td><span class="badge bg-success">Success</span></td>
                                                     <td>95%</td>
                                                     <td>None</td>
@@ -401,7 +401,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Malware Detection</td>
-                                                    <td>Chronicle UDM</td>
+                                                    <td>Microsoft Security UDM</td>
                                                     <td><span class="badge bg-warning">Partial</span></td>
                                                     <td>78%</td>
                                                     <td>Custom fields</td>
@@ -413,7 +413,7 @@
                                                 </tr>
                                                 <tr>
                                                     <td>Network Anomaly</td>
-                                                    <td>Chronicle UDM</td>
+                                                    <td>Microsoft Security UDM</td>
                                                     <td><span class="badge bg-success">Success</span></td>
                                                     <td>92%</td>
                                                     <td>None</td>
@@ -446,16 +446,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const migrationProgressBar = document.getElementById('migrationProgressBar');
     const migrationMessage = document.getElementById('migrationMessage');
     const migrationTypeSelect = document.getElementById('migrationType');
-    const chronicleConfig = document.getElementById('chronicleConfig');
+    const microsoftSecurityConfig = document.getElementById('microsoftSecurityConfig');
 
     let migrationInProgress = false;
 
-    // Show/hide Chronicle AI config based on migration type
+    // Show/hide Microsoft Security config based on migration type
     migrationTypeSelect.addEventListener('change', function() {
         if (this.value === 'soar_playbooks' || this.value === 'automation_workflows') {
-            chronicleConfig.style.display = 'block';
+            microsoftSecurityConfig.style.display = 'block';
         } else {
-            chronicleConfig.style.display = 'none';
+            microsoftSecurityConfig.style.display = 'none';
         }
     });
 
@@ -478,7 +478,7 @@ document.addEventListener('DOMContentLoaded', function() {
             { id: 'validation', name: 'Input Validation', duration: 1500 },
             { id: 'parsing', name: 'Data Parsing', duration: 3000 },
             { id: 'mapping', name: 'Field Mapping', duration: 4000 },
-            { id: 'transformation', name: 'Chronicle Transformation', duration: 5000 },
+            { id: 'transformation', name: 'Microsoft Security Transformation', duration: 5000 },
             { id: 'output', name: 'Output Generation', duration: 2000 },
             { id: 'testing', name: 'Validation & Testing', duration: 2500 }
         ];

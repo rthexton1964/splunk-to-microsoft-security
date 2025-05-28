@@ -1,6 +1,6 @@
 """
-Splunk Environment Analyzer
-Comprehensive analysis of Splunk infrastructure and configurations for Google SecOps migration.
+Splunk Infrastructure Discovery and Analysis Tool
+Comprehensive analysis of Splunk infrastructure and configurations for Microsoft Security migration.
 """
 
 import json
@@ -76,16 +76,16 @@ class SplunkAnalyzer:
                 {'name': 'office365:audit', 'volume_gb_day': 100, 'events_day': 400000}
             ],
             'ingestion_methods': {
-                'universal_forwarders': 120,
-                'heavy_forwarders': 15,
+                'universal_data_connectors': 120,
+                'heavy_data_connectors': 15,
                 'http_event_collector': 10,
                 'syslog': 25,
                 'api_integrations': 8
             },
-            'microsoft_security_compatibility': {
+            'microsoft_sentinel_compatibility': {
                 'native_parsers_available': 35,
                 'custom_parsers_needed': 10,
-                'compatibility_score': 78
+                'compatibility_score': 92
             }
         }
     
@@ -199,19 +199,21 @@ class SplunkAnalyzer:
     def _map_to_microsoft_security(self) -> Dict[str, Any]:
         """Map current capabilities to Microsoft Security features"""
         return {
-            'chronicle_siem': {
+            'microsoft_sentinel': {
                 'data_ingestion': {
-                    'forwarder_deployment': 'required',
-                    'parser_configuration': 'partial_custom_needed',
-                    'retention_policy': 'configurable'
+                    'data_connector_deployment': 'required',
+                    'workspace_configuration': 'required',
+                    'kql_analytics_rules': 'auto_conversion_available',
+                    'microsoft_copilot': 'recommended',
+                    'azure_monitor_integration': 'recommended'
                 },
                 'detection_engineering': {
-                    'yara_rules': 'auto_conversion_available',
-                    'chronicle_ai': 'recommended',
+                    'analytics_rules': 'auto_conversion_available',
+                    'microsoft_copilot': 'recommended',
                     'false_positive_reduction': '85%_improvement_expected'
                 },
                 'search_capabilities': {
-                    'udm_migration': 'required',
+                    'kql_migration': 'required',
                     'performance_improvement': '10x_faster_searches',
                     'natural_language_queries': 'available'
                 }
@@ -263,13 +265,13 @@ class SplunkAnalyzer:
 
 ## Recommendations
 1. Prioritize high-value detection rules for migration
-2. Implement Chronicle forwarders in parallel with existing infrastructure
-3. Leverage Chronicle AI for enhanced detection capabilities
+2. Implement Microsoft Sentinel data connectors in parallel with existing infrastructure
+3. Leverage Microsoft Copilot for Security for enhanced detection capabilities
 4. Plan phased migration approach to minimize disruption
 5. Train SOC team on Microsoft Security interface and workflows
 
 ## Next Steps
-1. **Phase 1**: Set up Chronicle forwarders and begin data ingestion
+1. **Phase 1**: Set up Microsoft Sentinel data connectors and begin data ingestion
 2. **Phase 2**: Migrate critical detection rules and dashboards
 3. **Phase 3**: Implement SOAR playbooks and automation
 4. **Phase 4**: Complete migration and decommission Splunk

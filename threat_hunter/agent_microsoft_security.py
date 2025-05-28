@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Threat Hunting MCP Agent with Google SecOps Support
+Threat Hunting MCP Agent with Microsoft Security Support
 
-This agent analyzes security events in Google Security Operations format
+This agent analyzes security events in Microsoft Security format
 to detect suspicious activities and potential threats.
 """
 
@@ -239,8 +239,8 @@ class DataExfiltrationRule(ThreatHuntingRule):
         except ValueError:
             return False
 
-class GoogleSecOpsThreatHunter:
-    """Main threat hunting engine for Google SecOps events"""
+class MicrosoftSecurityThreatHunter:
+    """Main threat hunting engine for Microsoft Security events"""
     
     def __init__(self, config_file=None):
         """
@@ -392,7 +392,7 @@ class GoogleSecOpsThreatHunter:
 
 def main():
     """Main function for command-line usage"""
-    parser = argparse.ArgumentParser(description='Google SecOps Threat Hunter')
+    parser = argparse.ArgumentParser(description='Microsoft Security Threat Hunter')
     parser.add_argument('--config', '-c', help='Configuration file path')
     parser.add_argument('--input', '-i', required=True, help='Input JSON file with events')
     parser.add_argument('--output', '-o', help='Output file for results')
@@ -404,7 +404,7 @@ def main():
         logging.getLogger().setLevel(logging.DEBUG)
     
     # Initialize hunter
-    hunter = GoogleSecOpsThreatHunter(args.config)
+    hunter = MicrosoftSecurityThreatHunter(args.config)
     
     # Run hunt
     results = hunter.hunt_file(args.input)

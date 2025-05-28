@@ -1,7 +1,7 @@
 # Splunk to Microsoft Security Migration Platform
 
 ## Overview
-A comprehensive migration platform designed to facilitate the transition from Splunk to Microsoft Sentinel (cloud-native SIEM/SOAR) with integrated Microsoft Defender capabilities, featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
+A comprehensive migration platform designed to facilitate the transition from Splunk to Microsoft Security ecosystem (Sentinel, Defender, Security Copilot, Threat Intelligence), featuring AI-powered discovery tools, compliance mapping, and automated migration utilities.
 
 ## Key Features
 
@@ -35,6 +35,20 @@ A comprehensive migration platform designed to facilitate the transition from Sp
   - MITRE ATT&CK framework mapping automatically
   - Actionable intelligence reports with minimal human input
   - Industry-specific threat landscape analysis
+- **Microsoft Security Copilot** (AI-Powered Security Operations): Natural language security operations
+  - AI-powered incident investigation and response
+  - Automated threat hunting query generation
+  - Natural language security operations interface
+  - Intelligent response recommendations and playbooks
+  - Security skills and plugins ecosystem
+  - Integration with all Microsoft Security products
+- **Microsoft Threat Intelligence** (Global Intelligence Platform): 65+ trillion daily security signals
+  - Real-time threat actor attribution and tracking
+  - Global threat landscape visibility and analysis
+  - Automated IOC feeds and threat intelligence
+  - Industry-specific threat intelligence reports
+  - Integration with Sentinel and Defender platforms
+  - Proactive threat hunting intelligence
 
 ### 🚀 **Latest Microsoft Security 2025 Features**
 - **Environment Load Balancing** (May 2025)
@@ -44,7 +58,7 @@ A comprehensive migration platform designed to facilitate the transition from Sp
 - **Premium Parser Support** for Zscaler, Cisco, Microsoft, and more
 - **Enhanced SOAR Capabilities** with remote agents
 - **High Availability Remote Agents**
-- **Advanced Forwarder Technologies** including OTEL integration
+- **Advanced Data Connector Technologies** including OTEL integration
 
 ## Architecture
 
@@ -69,7 +83,7 @@ splunk-to-microsoft-security/
 ├── microsoft-security/         # Microsoft Security integration
 │   ├── sentinel_client.py     # Microsoft Sentinel client
 │   ├── defender_client.py     # Microsoft Defender client
-│   ├── forwarder_config.py    # Forwarder configuration
+│   ├── data_connector_config.py    # Data Connector configuration
 │   └── agent_deployer.py      # Remote agent deployment
 ├── tests/                     # Test suite
 ├── docs/                      # Documentation
@@ -102,7 +116,7 @@ python webapp/app.py
 ### Configuration
 1. Set up Microsoft Azure credentials
 2. Configure Splunk connection parameters
-3. Set up Microsoft Sentinel forwarder endpoints
+3. Set up Microsoft Sentinel data connector endpoints
 4. Configure Microsoft Defender integration settings
 
 ## Migration Process
@@ -122,7 +136,7 @@ python webapp/app.py
 3. **Migration Phase**
    - Convert detection rules
    - Migrate playbooks and procedures
-   - Set up forwarders and agents
+   - Set up data connectors and agents
    - Transfer historical data
 
 4. **Validation Phase**

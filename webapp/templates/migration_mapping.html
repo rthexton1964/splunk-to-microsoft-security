@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Migration Map - Rex-AI-Palooza Splunk to Microsoft SecOps{% endblock %}
+{% block title %}Migration Map - Rex-AI-Palooza Splunk to Microsoft Security{% endblock %}
 
 {% block content %}
 <!-- Migration Map Header -->
@@ -14,24 +14,24 @@
                             <i class="fas fa-route me-3"></i>
                             <span style="color: var(--accenture-orange);">Migration Map</span>
                         </h1>
-                        <h2 class="h3 mb-4">Splunk to Microsoft <span style="color: var(--accenture-orange);">SecOps 2025</span> Platform Mapping</h2>
+                        <h2 class="h3 mb-4">Splunk to Microsoft <span style="color: var(--accenture-orange);">Security Platform</span> Migration Mapping</h2>
                         <p class="lead mb-4">
                             Comprehensive visualization of how your legacy Splunk components map to Microsoft's 
-                            revolutionary <strong>SecOps 2025 platform</strong>, powered by Chronicle AI, Mandiant Intelligence, 
-                            and Microsoft's next-generation cloud security fabric for unparalleled threat detection and response.
+                            revolutionary <strong>Security Platform</strong>, powered by Sentinel AI, Security Copilot, 
+                            and Microsoft Threat Intelligence for unparalleled threat detection and response.
                         </p>
                         <div class="d-flex gap-3 flex-wrap">
                             <span class="badge bg-light text-dark px-3 py-2">
-                                <i class="fas fa-brain me-2"></i>Chronicle AI Engine
+                                <i class="fas fa-brain me-2"></i>Microsoft Sentinel AI
                             </span>
                             <span class="badge bg-light text-dark px-3 py-2">
-                                <i class="fas fa-shield-virus me-2"></i>Mandiant Intelligence
+                                <i class="fas fa-robot me-2"></i>Security Copilot
                             </span>
                             <span class="badge bg-light text-dark px-3 py-2">
-                                <i class="fas fa-cloud me-2"></i>Microsoft Cloud Security
+                                <i class="fas fa-eye me-2"></i>Microsoft Threat Intelligence
                             </span>
                             <span class="badge bg-light text-dark px-3 py-2">
-                                <i class="fas fa-robot me-2"></i>Duet AI Integration
+                                <i class="fas fa-shield-alt me-2"></i>Microsoft Defender
                             </span>
                         </div>
                     </div>
@@ -55,7 +55,7 @@
         <div class="card">
             <div class="card-header">
                 <h4 class="mb-0"><i class="fas fa-route me-2"></i>Comprehensive Migration Mapping</h4>
-                <p class="text-white mb-0 opacity-75">Detailed component-to-component mapping from Splunk to Microsoft SecOps 2025 platform</p>
+                <p class="text-white mb-0 opacity-75">Detailed component-to-component mapping from Splunk to Microsoft Security Platform</p>
             </div>
             <div class="card-body">
                 <div class="row">
@@ -79,7 +79,7 @@
                                 <h6 class="fw-bold text-dark">Data Management</h6>
                                 <ul class="list-unstyled ms-3">
                                     <li><i class="fas fa-database text-primary me-2"></i>Indexes & Data Models</li>
-                                    <li><i class="fas fa-code text-secondary me-2"></i>Custom Parsers & Extractors</li>
+                                    <li><i class="fas fa-code text-secondary me-2"></i>Custom Data Connectors & Extractors</li>
                                     <li><i class="fas fa-filter text-info me-2"></i>Field Extractions</li>
                                     <li><i class="fas fa-clock text-warning me-2"></i>Data Retention Policies</li>
                                     <li><i class="fas fa-compress text-success me-2"></i>Data Acceleration</li>
@@ -141,41 +141,29 @@
                         </div>
                     </div>
                     
-                    <!-- Microsoft SecOps Components -->
+                    <!-- Microsoft Security Components -->
                     <div class="col-md-5">
                         <h5 class="mb-3" style="color: var(--accenture-green);">
-                            <i class="fab fa-microsoft me-2"></i>Microsoft SecOps 2025 Platform
+                            <i class="fab fa-microsoft me-2"></i>Microsoft Security Platform
                         </h5>
                         <div class="alert alert-success mb-3">
-                            <small><strong>AI-Powered Intelligence:</strong> Revolutionary cloud-native SIEM with Chronicle AI, Mandiant Intelligence, and Duet AI delivering autonomous threat detection</small>
+                            <small><strong>AI-Powered Intelligence:</strong> Revolutionary cloud-native SIEM with Sentinel AI, Security Copilot, and Microsoft Threat Intelligence delivering autonomous threat detection</small>
                         </div>
                         <div class="migration-target">
                             <div class="component-group mb-4">
-                                <h6 class="fw-bold text-dark">Chronicle SIEM - AI-Powered Core</h6>
+                                <h6 class="fw-bold text-dark">Sentinel SIEM - AI-Powered Core</h6>
                                 <ul class="list-unstyled ms-3">
-                                    <li><i class="fas fa-brain text-danger me-2"></i>Chronicle AI - Autonomous Threat Detection</li>
-                                    <li><i class="fas fa-robot text-info me-2"></i>Duet AI for Security Operations</li>
+                                    <li><i class="fas fa-brain text-danger me-2"></i>Sentinel AI - Autonomous Threat Detection</li>
+                                    <li><i class="fas fa-robot text-info me-2"></i>Security Copilot for Security Operations</li>
                                     <li><i class="fas fa-lightning-bolt text-warning me-2"></i>Real-time UDM Processing</li>
-                                    <li><i class="fas fa-crosshairs text-success me-2"></i>YARA-L Detection Rules</li>
+                                    <li><i class="fas fa-crosshairs text-success me-2"></i>KQL Analytics Rules</li>
                                     <li><i class="fas fa-chart-bar text-primary me-2"></i>Enterprise Insights Dashboards</li>
                                     <li><i class="fas fa-cog text-secondary me-2"></i>Automated Response Orchestration</li>
                                 </ul>
                             </div>
                             
                             <div class="component-group mb-4">
-                                <h6 class="fw-bold text-dark">Chronicle Data Lake & Analytics</h6>
-                                <ul class="list-unstyled ms-3">
-                                    <li><i class="fas fa-database text-primary me-2"></i>Petabyte-Scale Data Lake</li>
-                                    <li><i class="fas fa-search text-secondary me-2"></i>BigQuery SQL & Chronicle Search</li>
-                                    <li><i class="fas fa-brain text-info me-2"></i>AI-Enhanced Parsing & Normalization</li>
-                                    <li><i class="fas fa-infinity text-warning me-2"></i>Unlimited Retention (1+ Year)</li>
-                                    <li><i class="fas fa-tachometer-alt text-success me-2"></i>Sub-second Search Performance</li>
-                                    <li><i class="fas fa-stream text-danger me-2"></i>Real-time Streaming Analytics</li>
-                                </ul>
-                            </div>
-                            
-                            <div class="component-group mb-4">
-                                <h6 class="fw-bold text-dark">Mandiant Threat Intelligence</h6>
+                                <h6 class="fw-bold text-dark">Microsoft Threat Intelligence</h6>
                                 <ul class="list-unstyled ms-3">
                                     <li><i class="fas fa-shield-virus text-danger me-2"></i>Global Threat Intelligence Feed</li>
                                     <li><i class="fas fa-microscope text-success me-2"></i>Advanced Persistent Threat (APT) Analysis</li>
@@ -202,10 +190,10 @@
                         <!-- Enhanced Features Box -->
                         <div class="migration-target mt-3">
                             <div class="component-group mb-4" style="background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-left: 4px solid #4285F4; padding: 15px; border-radius: 8px;">
-                                <h6 class="fw-bold text-dark">🚀 Microsoft SecOps 2025 Enhancements</h6>
+                                <h6 class="fw-bold text-dark">🚀 Microsoft Security Enhancements</h6>
                                 <ul class="list-unstyled ms-3">
-                                    <li><i class="fas fa-robot text-primary me-2"></i><strong>Duet AI Integration:</strong> Natural language security queries</li>
-                                    <li><i class="fas fa-brain text-success me-2"></i><strong>Chronicle AI:</strong> Autonomous threat detection & response</li>
+                                    <li><i class="fas fa-robot text-primary me-2"></i><strong>Security Copilot Integration:</strong> Natural language security operations</li>
+                                    <li><i class="fas fa-brain text-success me-2"></i><strong>Sentinel AI:</strong> Autonomous threat detection & response</li>
                                     <li><i class="fas fa-globe text-info me-2"></i><strong>Multi-Cloud Support:</strong> AWS, Azure, GCP unified visibility</li>
                                     <li><i class="fas fa-chart-line text-warning me-2"></i><strong>Predictive Analytics:</strong> AI-powered threat forecasting</li>
                                     <li><i class="fas fa-shield-virus text-danger me-2"></i><strong>Zero Trust Integration:</strong> BeyondCorp Enterprise</li>
@@ -234,7 +222,7 @@
                                 <span class="h3 mb-0 text-primary">92%</span>
                             </div>
                             <h6 class="fw-bold">Data Source Compatibility</h6>
-                            <p class="text-muted small">Chronicle supports 500+ data sources</p>
+                            <p class="text-muted small">Sentinel supports 500+ data sources</p>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
@@ -243,7 +231,7 @@
                                 <span class="h3 mb-0 text-success">85%</span>
                             </div>
                             <h6 class="fw-bold">Detection Rules</h6>
-                            <p class="text-muted small">SPL to YARA-L conversion rate</p>
+                            <p class="text-muted small">SPL to KQL conversion rate</p>
                         </div>
                     </div>
                     <div class="col-md-3 mb-4">
@@ -311,7 +299,7 @@
                                     <span class="fw-bold">3</span>
                                 </div>
                                 <h6 class="fw-bold">AI Setup</h6>
-                                <p class="small text-muted">Automated Chronicle configuration & provisioning</p>
+                                <p class="small text-muted">Automated Sentinel configuration & provisioning</p>
                                 <span class="badge bg-warning">Week 3</span>
                             </div>
                         </div>
@@ -422,12 +410,12 @@
 function downloadMigrationGuide() {
     // Mock download functionality
     const data = {
-        title: "Microsoft SecOps Migration Guide",
+        title: "Microsoft Security Migration Guide",
         version: "2025.1",
         components: {
-            chronicle_ai: "Autonomous threat detection and response",
-            mandiant_intelligence: "Global threat intelligence integration",
-            duet_ai: "Natural language security operations",
+            sentinel_ai: "Autonomous threat detection and response",
+            security_copilot: "Natural language security operations",
+            microsoft_threat_intelligence: "Global threat intelligence integration",
             cloud_security_fabric: "Unified Microsoft Cloud security"
         },
         compatibility: {
@@ -444,7 +432,7 @@ function downloadMigrationGuide() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'microsoft_secops_migration_guide.json';
+    a.download = 'microsoft_security_migration_guide.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);

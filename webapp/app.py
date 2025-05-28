@@ -51,7 +51,7 @@ def migration():
 
 @app.route('/microsoft-security')
 def microsoft_security():
-    """Microsoft Security integration page"""
+    """Microsoft Security configuration page"""
     return render_template('microsoft_security.html')
 
 @app.route('/compliance')
@@ -94,7 +94,7 @@ def analyze_splunk_environment():
                 'splunk_version': '9.1.2',
                 'indexers': 5,
                 'search_heads': 2,
-                'forwarders': 150,
+                'data_connectors': 150,
                 'daily_volume_gb': 2500,
                 'apps_installed': 45,
                 'custom_searches': 234,
@@ -112,7 +112,7 @@ def analyze_splunk_environment():
             'recommendations': [
                 'Prioritize high-value detection rules for migration',
                 'Plan phased approach for data migration',
-                'Set up Microsoft Security forwarders in parallel',
+                'Set up Microsoft Security data connectors in parallel',
                 'Train SOC team on Microsoft Security interface'
             ]
         }
@@ -137,7 +137,18 @@ def convert_detection_rules():
                 'original_name': rule.get('name', 'Unknown'),
                 'converted_name': f"MicrosoftSecurity_{rule.get('name', 'Unknown')}",
                 'original_search': rule.get('search', ''),
-                'converted_yara': f'rule {rule.get("name", "Unknown").replace(" ", "_")} {{\n    meta:\n        description = "{rule.get("description", "")}"\n    condition:\n        // Converted from Splunk search\n        true\n}}',
+                'converted_kql': f'''// Microsoft Sentinel Analytics Rule: {rule.get("name", "Unknown").replace(" ", "_")}
+// Description: {rule.get("description", "")}
+// Converted from Splunk search
+
+let timeframe = 1h;
+SecurityEvent
+| where TimeGenerated >= ago(timeframe)
+| where EventID == 4625  // Failed logon attempts
+| summarize FailedAttempts = count() by Account, Computer
+| where FailedAttempts > 5
+| project Account, Computer, FailedAttempts, TimeGenerated = now()
+''',
                 'confidence': 85,
                 'status': 'converted'
             }
@@ -153,31 +164,31 @@ def convert_detection_rules():
         logger.error(f"Error converting detection rules: {str(e)}")
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
-@app.route('/api/microsoft-security/setup-forwarder', methods=['POST'])
-def setup_microsoft_security_forwarder():
-    """API endpoint to set up Microsoft Security forwarder configuration"""
+@app.route('/api/microsoft-security/setup-data-connector', methods=['POST'])
+def setup_microsoft_security_data_connector():
+    """API endpoint to set up Microsoft Security data connector configuration"""
     try:
         data = request.get_json()
         
-        forwarder_config = {
+        data_connector_config = {
             'status': 'success',
-            'forwarder_id': f"forwarder_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+            'connector_id': f"connector_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
             'configuration': {
-                'endpoint': 'malachiteingestion-pa.googleapis.com:443',
-                'protocol': 'syslog',
-                'format': 'rfc5424',
+                'endpoint': 'sentinel-ingestion.azure.com:443',
+                'protocol': 'https',
+                'format': 'json',
                 'tls_enabled': True,
                 'batch_size': 1000,
                 'retry_attempts': 3
             },
-            'deployment_command': 'docker run -d --name microsoft-security-forwarder gcr.io/chronicle-containers/chronicle-forwarder:latest',
+            'deployment_command': 'docker run -d --name microsoft-sentinel-connector mcr.microsoft.com/azure-sentinel/data-connector:latest',
             'status_check': 'curl -f http://localhost:8080/health'
         }
         
-        return jsonify(forwarder_config)
+        return jsonify(data_connector_config)
     
     except Exception as e:
-        logger.error(f"Error setting up Microsoft Security forwarder: {str(e)}")
+        logger.error(f"Error setting up Microsoft Security data connector: {str(e)}")
         return jsonify({'status': 'error', 'message': str(e)}), 500
 
 @app.route('/api/compliance/map-requirements', methods=['POST'])
@@ -555,7 +566,7 @@ def internal_error(error):
 
 if __name__ == '__main__':
     # Get port from environment variable for Heroku deployment
-    port = int(os.environ.get('PORT', 8020))
+    port = int(os.environ.get('PORT', 8026))
     debug_mode = os.environ.get('FLASK_ENV') == 'development'
     
     logger.info(f"Starting Splunk to Microsoft Security Migration Platform on port {port}")

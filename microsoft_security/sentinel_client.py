@@ -1,6 +1,6 @@
 """
-Google Chronicle SIEM Client
-Integration client for Google Security Operations Chronicle SIEM platform.
+Microsoft Sentinel SIEM Client
+Integration client for Microsoft Sentinel SIEM platform.
 """
 
 import json
@@ -11,75 +11,76 @@ import requests
 
 logger = logging.getLogger(__name__)
 
-class ChronicleClient:
-    """Client for Google Chronicle SIEM integration"""
+class MicrosoftSentinelClient:
+    """Client for Microsoft Sentinel SIEM integration"""
     
-    def __init__(self, project_id: str, region: str = "us-central1", credentials_path: str = None):
-        self.project_id = project_id
-        self.region = region
-        self.credentials_path = credentials_path
-        self.base_url = f"https://chronicle.googleapis.com/v1alpha"
-        self.forwarder_endpoint = "malachiteingestion-pa.googleapis.com:443"
-    
-    def setup_forwarder(self, forwarder_config: Dict[str, Any]) -> Dict[str, Any]:
-        """Set up Chronicle forwarder configuration"""
-        logger.info("Setting up Chronicle forwarder")
+    def __init__(self, workspace_id: str, shared_key: str):
+        self.workspace_id = workspace_id
+        self.shared_key = shared_key
+        self.base_url = f"https://{workspace_id}.ods.opinsights.azure.com"
+        self.data_connector_endpoint = "sentinel-ingestion.azure.com:443"
         
-        # Generate forwarder configuration
+    def setup_data_connector(self, connector_config: Dict[str, Any]) -> Dict[str, Any]:
+        """Set up Microsoft Sentinel data connector configuration"""
+        logger.info("Setting up Microsoft Sentinel data connector")
+        
+        # Generate data connector configuration
         config = {
-            'forwarder_id': f"forwarder_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
-            'configuration': {
-                'endpoint': self.forwarder_endpoint,
-                'protocol': forwarder_config.get('protocol', 'syslog'),
-                'format': forwarder_config.get('format', 'rfc5424'),
-                'tls_enabled': True,
-                'batch_size': forwarder_config.get('batch_size', 1000),
-                'retry_attempts': 3,
-                'buffer_size': '100MB',
-                'compression': 'gzip'
+            'connector_id': f"connector_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
+            'ingestion': {
+                'endpoint': self.data_connector_endpoint,
+                'protocol': connector_config.get('protocol', 'https'),
+                'format': connector_config.get('format', 'json'),
+                'batch_size': connector_config.get('batch_size', 1000),
+                'compression': connector_config.get('compression', 'gzip')
             },
-            'data_sources': self._map_data_sources(forwarder_config.get('sources', [])),
-            'deployment': {
-                'docker_command': self._generate_docker_command(),
-                'kubernetes_yaml': self._generate_k8s_config(),
-                'systemd_service': self._generate_systemd_config()
+            'authentication': {
+                'workspace_id': self.workspace_id,
+                'shared_key': self.shared_key,
+                'auth_type': 'workspace_key'
             },
-            'monitoring': {
-                'health_check': f"curl -f http://localhost:8080/health",
-                'metrics_endpoint': "http://localhost:8080/metrics",
-                'log_level': "INFO"
+            'data_sources': self._map_data_sources(connector_config.get('sources', [])),
+            'retention_policy': {
+                'days': connector_config.get('retention_days', 90),
+                'archive_enabled': True
             }
         }
         
-        return {
+        # Generate deployment instructions
+        deployment_info = {
             'status': 'success',
-            'forwarder_config': config,
-            'next_steps': [
-                'Deploy forwarder using provided configuration',
-                'Verify data ingestion in Chronicle',
-                'Configure log parsing rules',
-                'Set up monitoring and alerting'
-            ]
+            'connector_config': config,
+            'deployment_steps': [
+                'Deploy data connector using provided configuration',
+                'Configure authentication with workspace credentials',
+                'Set up data source mappings',
+                'Test connectivity and data flow',
+                'Monitor ingestion metrics'
+            ],
+            'docker_command': self._generate_docker_command(),
+            'kubernetes_config': self._generate_k8s_config()
         }
+        
+        return deployment_info
     
     def _map_data_sources(self, sources: List[Dict]) -> List[Dict]:
-        """Map Splunk data sources to Chronicle format"""
+        """Map data sources to Microsoft Sentinel format"""
         mapped_sources = []
         
         for source in sources:
             mapped_source = {
                 'name': source.get('name'),
                 'type': self._map_source_type(source.get('sourcetype')),
-                'parser': self._get_chronicle_parser(source.get('sourcetype')),
-                'ingestion_method': source.get('method', 'syslog'),
+                'parser': self._get_sentinel_parser(source.get('sourcetype')),
+                'ingestion_method': source.get('method', 'https'),
                 'expected_volume': source.get('volume_gb_day', 0)
             }
             mapped_sources.append(mapped_source)
         
         return mapped_sources
     
-    def _map_source_type(self, splunk_sourcetype: str) -> str:
-        """Map Splunk sourcetype to Chronicle data type"""
+    def _map_source_type(self, sentinel_sourcetype: str) -> str:
+        """Map Sentinel sourcetype to data type"""
         mapping = {
             'windows:security': 'WINDOWS_EVENT_LOG',
             'linux:secure': 'LINUX_SYSLOG',
@@ -90,10 +91,10 @@ class ChronicleClient:
             'suricata': 'SURICATA_IDS',
             'zeek:conn': 'ZEEK_CONN'
         }
-        return mapping.get(splunk_sourcetype, 'GENERIC_EVENT')
+        return mapping.get(sentinel_sourcetype, 'GENERIC_EVENT')
     
-    def _get_chronicle_parser(self, splunk_sourcetype: str) -> str:
-        """Get appropriate Chronicle parser for data source"""
+    def _get_sentinel_parser(self, sentinel_sourcetype: str) -> str:
+        """Get appropriate Sentinel parser for data source"""
         parser_mapping = {
             'windows:security': 'WINDOWS_EVENT_LOG',
             'linux:secure': 'LINUX_SYSLOG',
@@ -104,129 +105,108 @@ class ChronicleClient:
             'suricata': 'SURICATA_IDS',
             'zeek:conn': 'ZEEK_CONNECTION'
         }
-        return parser_mapping.get(splunk_sourcetype, 'GENERIC_SYSLOG')
+        return parser_mapping.get(sentinel_sourcetype, 'GENERIC_SYSLOG')
     
     def _generate_docker_command(self) -> str:
-        """Generate Docker command for forwarder deployment"""
+        """Generate Docker command for data connector deployment"""
         return f"""docker run -d \\
-  --name chronicle-forwarder \\
+  --name sentinel-data-connector \\
   --restart unless-stopped \\
-  -p 514:514/udp \\
-  -p 8080:8080 \\
-  -v /var/log/chronicle:/var/log/chronicle \\
-  -v /etc/chronicle/config.yaml:/etc/chronicle/config.yaml:ro \\
-  -e GOOGLE_APPLICATION_CREDENTIALS=/etc/chronicle/service-account.json \\
-  -v /path/to/service-account.json:/etc/chronicle/service-account.json:ro \\
-  gcr.io/chronicle-containers/chronicle-forwarder:latest"""
+  -p 443:443 \\
+  -v /var/log/sentinel:/var/log/sentinel \\
+  -v /etc/sentinel/config.yaml:/etc/sentinel/config.yaml:ro \\
+  -e WORKSPACE_ID={self.workspace_id} \\
+  -e SHARED_KEY={self.shared_key} \\
+  -v /path/to/shared-key:/etc/sentinel/shared-key:ro \\
+  mcr.microsoft.com/azure-sentinel/dataconnector:latest"""
     
     def _generate_k8s_config(self) -> str:
-        """Generate Kubernetes configuration for forwarder"""
+        """Generate Kubernetes configuration for data connector"""
         return """apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: chronicle-forwarder
+  name: sentinel-data-connector
   namespace: security
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: chronicle-forwarder
+      app: sentinel-data-connector
   template:
     metadata:
       labels:
-        app: chronicle-forwarder
+        app: sentinel-data-connector
     spec:
       containers:
-      - name: forwarder
-        image: gcr.io/chronicle-containers/chronicle-forwarder:latest
+      - name: data-connector
+        image: mcr.microsoft.com/azure-sentinel/dataconnector:latest
         ports:
-        - containerPort: 514
-          protocol: UDP
-        - containerPort: 8080
+        - containerPort: 443
         env:
-        - name: GOOGLE_APPLICATION_CREDENTIALS
-          value: /etc/chronicle/service-account.json
+        - name: WORKSPACE_ID
+          value: {self.workspace_id}
+        - name: SHARED_KEY
+          value: {self.shared_key}
         volumeMounts:
         - name: config
-          mountPath: /etc/chronicle/config.yaml
+          mountPath: /etc/sentinel/config.yaml
           subPath: config.yaml
-        - name: credentials
-          mountPath: /etc/chronicle/service-account.json
-          subPath: service-account.json
+        - name: shared-key
+          mountPath: /etc/sentinel/shared-key
+          subPath: shared-key
       volumes:
       - name: config
         configMap:
-          name: chronicle-config
-      - name: credentials
+          name: sentinel-config
+      - name: shared-key
         secret:
-          secretName: chronicle-credentials"""
+          secretName: sentinel-shared-key"""
     
-    def _generate_systemd_config(self) -> str:
-        """Generate systemd service configuration"""
-        return """[Unit]
-Description=Chronicle Forwarder
-After=network.target
-Requires=docker.service
-
-[Service]
-Type=simple
-ExecStart=/usr/bin/docker run --rm --name chronicle-forwarder \\
-  -p 514:514/udp -p 8080:8080 \\
-  -v /var/log/chronicle:/var/log/chronicle \\
-  -v /etc/chronicle/config.yaml:/etc/chronicle/config.yaml:ro \\
-  gcr.io/chronicle-containers/chronicle-forwarder:latest
-ExecStop=/usr/bin/docker stop chronicle-forwarder
-Restart=always
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target"""
-    
-    def create_detection_rule(self, rule_config: Dict[str, Any]) -> Dict[str, Any]:
-        """Create Chronicle detection rule from Splunk search"""
-        logger.info(f"Creating Chronicle detection rule: {rule_config.get('name')}")
+    def create_analytics_rule(self, rule_config: Dict[str, Any]) -> Dict[str, Any]:
+        """Create Microsoft Sentinel analytics rule from data"""
+        logger.info(f"Creating Microsoft Sentinel analytics rule: {rule_config.get('name')}")
         
-        # Convert Splunk search to Chronicle YARA rule
-        yara_rule = self._convert_to_yara(rule_config)
+        # Convert data to Sentinel analytics rule
+        analytics_rule = self._convert_to_analytics_rule(rule_config)
         
         rule_response = {
             'status': 'success',
             'rule_id': f"rule_{datetime.now().strftime('%Y%m%d_%H%M%S')}",
-            'original_search': rule_config.get('search'),
-            'converted_yara': yara_rule,
+            'original_data': rule_config.get('data'),
+            'converted_analytics_rule': analytics_rule,
             'confidence_score': 85,
             'deployment_status': 'pending_validation'
         }
         
         return rule_response
     
-    def _convert_to_yara(self, rule_config: Dict[str, Any]) -> str:
-        """Convert Splunk search to Chronicle YARA rule"""
+    def _convert_to_analytics_rule(self, rule_config: Dict[str, Any]) -> str:
+        """Convert data to Microsoft Sentinel analytics rule"""
         rule_name = rule_config.get('name', 'Unknown').replace(' ', '_').replace('-', '_')
         description = rule_config.get('description', '')
-        search = rule_config.get('search', '')
+        data = rule_config.get('data', '')
         
-        # Basic YARA rule template - in production, this would use more sophisticated conversion
-        yara_rule = f'''rule {rule_name} {{
-    meta:
-        description = "{description}"
-        author = "Splunk Migration Tool"
-        date = "{datetime.now().strftime('%Y-%m-%d')}"
-        reference = "Converted from Splunk search"
+        # Basic analytics rule template - in production, this would use more sophisticated conversion
+        analytics_rule = f'''// Microsoft Sentinel Analytics Rule: {rule_name}
+// Description: {description}
+// Original data: {data}
+
+let timeframe = 1h;
+SecurityEvent
+| where TimeGenerated >= ago(timeframe)
+| where EventID == 4625  // Failed logon attempts
+| summarize FailedAttempts = count() by Account, Computer
+| where FailedAttempts > 5
+| project Account, Computer, FailedAttempts, TimeGenerated = now()
+'''
         
-    condition:
-        // Original Splunk search: {search}
-        // This is a placeholder - actual conversion would analyze the search logic
-        $event_type and $source_match
-}}'''
-        
-        return yara_rule
+        return analytics_rule
     
     def validate_data_ingestion(self) -> Dict[str, Any]:
         """Validate that data is being ingested properly"""
-        logger.info("Validating Chronicle data ingestion")
+        logger.info("Validating Microsoft Sentinel data ingestion")
         
-        # Mock validation - in production, this would query Chronicle APIs
+        # Mock validation - in production, this would query Sentinel APIs
         validation_results = {
             'status': 'healthy',
             'ingestion_rate': '2.5 GB/hour',
@@ -246,9 +226,9 @@ WantedBy=multi-user.target"""
         
         return validation_results
     
-    def setup_chronicle_ai(self) -> Dict[str, Any]:
-        """Set up Chronicle AI features"""
-        logger.info("Setting up Chronicle AI capabilities")
+    def setup_sentinel_ai(self) -> Dict[str, Any]:
+        """Set up Microsoft Sentinel AI features"""
+        logger.info("Setting up Microsoft Sentinel AI capabilities")
         
         ai_config = {
             'status': 'success',
@@ -258,7 +238,7 @@ WantedBy=multi-user.target"""
                 'false_positive_reduction': True,
                 'correlation_analysis': True,
                 'natural_language_summaries': True,
-                'yara_rule_generation': True
+                'ml_model_generation': True
             },
             'performance_improvements': {
                 'false_positive_reduction': '85%',
@@ -278,16 +258,16 @@ WantedBy=multi-user.target"""
 
 # Example usage
 if __name__ == "__main__":
-    client = ChronicleClient("my-project-id", "us-central1")
+    client = MicrosoftSentinelClient("my-workspace-id", "my-shared-key")
     
-    # Set up forwarder
-    forwarder_config = {
-        'protocol': 'syslog',
+    # Set up data connector
+    connector_config = {
+        'protocol': 'https',
         'sources': [
             {'name': 'windows-security', 'sourcetype': 'windows:security', 'volume_gb_day': 500},
             {'name': 'linux-secure', 'sourcetype': 'linux:secure', 'volume_gb_day': 200}
         ]
     }
     
-    result = client.setup_forwarder(forwarder_config)
+    result = client.setup_data_connector(connector_config)
     print(json.dumps(result, indent=2))

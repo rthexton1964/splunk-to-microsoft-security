@@ -1,4 +1,4 @@
-# Threat Hunter Configuration for Google SecOps Migration Platform
+# Threat Hunter Configuration for Microsoft Security Migration Platform
 
 # Rule Configuration
 rules:
@@ -48,7 +48,7 @@ logging:
   format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
   file: threat_hunter.log
 
-# Google SecOps Field Mappings
+# Microsoft Security Field Mappings
 field_mappings:
   timestamp: ["@timestamp", "timestamp", "event_time"]
   host: ["host", "hostname", "computer_name", "source.hostname"]
